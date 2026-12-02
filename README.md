@@ -23,6 +23,6 @@ Applying our pseudocount-free **Bayesian Beta-Binomial Meta-Regression** framewo
 
 ## Repository Structure
 - `scripts/` — Reproducible Python pipeline (`step1_prepare_bipex_variants.py`, `step2_run_bipex_bayesian_betabinom_r005.py`, `step3_export_bipex_site_data_and_plots.py`, `build_bipex_3b1b_video.py`).
-- `latex/` — Complete 6-page LaTeX technical report (`bipex_bayesian_betabinom_technical_report.tex` + vector PDF figures).
+- `manuscript/` — Complete 12-page two-column research article manuscript (`bipex_bayesian_metaregression_manuscript.tex` + compiled PDF + 5 vector publication figures; bioRxiv `BIORXIV/2026/770872`).
 - `src/` & `public/` — Interactive React + Vite + Tailwind + KaTeX application, 4-axis JSON/TSV bundle, embedded 6-page PDF, and 1080p 3Blue1Brown video explainer.
 - `docs/` — Pre-built production bundle served on GitHub Pages.

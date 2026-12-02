@@ -15,28 +15,29 @@ export const MethodologyPdfSection: React.FC<MethodologyPdfSectionProps> = ({ ca
           <div>
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-purple-300">
               <FileText className="h-3.5 w-3.5" />
-              Mathematical Formulation &amp; LaTeX Technical Report
+              Research Article Manuscript · bioRxiv (BIORXIV/2026/770872)
             </div>
             <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Pseudocount-Free Beta-Binomial Model, Laplace Evidence &amp; Full 6-Page PDF
+              Pseudocount-Free Beta-Binomial Model, BipEx v2 Comparison &amp; 12-Page Manuscript PDF
             </h2>
             <p className="mt-1.5 max-w-3xl text-sm text-slate-400">
-              Every statistical derivation, BipEx v2 calibration parameter, variant-level audit of the 8 new
-              discoveries missed by <span className="font-mono text-slate-300">bipex.broadinstitute.org</span>,
-              and exact-universe pathway figure is compiled in our self-contained 6-page LaTeX technical report.
+              Full research article manuscript by Manuel A. Rivas (Stanford University) presenting our Bayesian
+              Beta-Binomial meta-regression framework, head-to-head comparison with all 14{' '}
+              <span className="font-mono text-slate-300">bipex.broadinstitute.org</span> genes, five publication
+              vector figures, biological and pharmacological synthesis, and AI-agent / Neon model workflow disclosure.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <a
-              href="./docs/bipex_bayesian_betabinom_technical_report.pdf"
-              download="bipex_bayesian_betabinom_technical_report.pdf"
+              href="./docs/bipex_bayesian_metaregression_manuscript.pdf"
+              download="bipex_bayesian_metaregression_manuscript.pdf"
               className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-sky-400"
             >
               <Download className="h-4 w-4" />
-              Download LaTeX PDF (6 pages)
+              Download Manuscript PDF (12 pages)
             </a>
             <a
-              href="./docs/bipex_bayesian_betabinom_technical_report.pdf"
+              href="./docs/bipex_bayesian_metaregression_manuscript.pdf"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-bold text-slate-200 transition hover:border-slate-500 hover:text-white"
@@ -232,15 +233,15 @@ export const MethodologyPdfSection: React.FC<MethodologyPdfSectionProps> = ({ ca
           </div>
         )}
 
-        {/* Embedded LaTeX PDF Preview */}
+        {/* Embedded Manuscript PDF Preview */}
         <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900/70 px-4 py-3 text-xs">
             <span className="font-bold text-white">
-              Embedded LaTeX Technical Report PDF (bipex_bayesian_betabinom_technical_report.pdf)
+              Embedded Research Article Manuscript PDF (bipex_bayesian_metaregression_manuscript.pdf · 12 pages)
             </span>
             <div className="flex items-center gap-4">
               <a
-                href="https://github.com/marivascruz/bipex-bayesian-metaregression/blob/main/latex/bipex_bayesian_betabinom_technical_report.tex"
+                href="https://github.com/marivascruz/bipex-bayesian-metaregression/blob/main/manuscript/bipex_bayesian_metaregression_manuscript.tex"
                 target="_blank"
                 rel="noreferrer"
                 className="font-semibold text-purple-300 hover:underline"
@@ -248,7 +249,7 @@ export const MethodologyPdfSection: React.FC<MethodologyPdfSectionProps> = ({ ca
                 View LaTeX Source (.tex)
               </a>
               <a
-                href="./docs/bipex_bayesian_betabinom_technical_report.pdf"
+                href="./docs/bipex_bayesian_metaregression_manuscript.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="font-semibold text-sky-300 hover:underline"
@@ -258,7 +259,7 @@ export const MethodologyPdfSection: React.FC<MethodologyPdfSectionProps> = ({ ca
             </div>
           </div>
           <object
-            data="./docs/bipex_bayesian_betabinom_technical_report.pdf#view=FitH"
+            data="./docs/bipex_bayesian_metaregression_manuscript.pdf#view=FitH"
             type="application/pdf"
             className="h-[760px] w-full bg-slate-900"
           >
@@ -269,17 +270,17 @@ export const MethodologyPdfSection: React.FC<MethodologyPdfSectionProps> = ({ ca
                   Inline PDF Preview Unavailable in This Browser
                 </div>
                 <p className="mt-1 max-w-md text-xs text-slate-400">
-                  Use the buttons below to open or download the compiled 6-page LaTeX technical report.
+                  Use the buttons below to open or download the compiled 12-page research article manuscript PDF.
                 </p>
               </div>
               <a
-                href="./docs/bipex_bayesian_betabinom_technical_report.pdf"
+                href="./docs/bipex_bayesian_metaregression_manuscript.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-xs font-bold text-slate-950 hover:bg-sky-400"
               >
                 <Download className="h-4 w-4" />
-                Open / Download Technical Report PDF
+                Open / Download Manuscript PDF (12 pp.)
               </a>
             </div>
           </object>

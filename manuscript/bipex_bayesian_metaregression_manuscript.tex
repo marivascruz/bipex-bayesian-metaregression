@@ -1,0 +1,430 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage[margin=0.61in,top=0.68in,bottom=0.68in,headheight=18pt,columnsep=0.23in]{geometry}
+\usepackage{amsmath,mathtools,bm}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{flushend}
+\usepackage[font=footnotesize,labelfont={bf,sf},textfont=sf,labelsep=period,justification=raggedright,singlelinecheck=false]{caption}
+\usepackage[colorlinks=true,linkcolor=accentnavy,citecolor=accentblue,urlcolor=accentblue,
+  pdftitle={Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder},
+  pdfauthor={Manuel A. Rivas}]{hyperref}
+
+% Palette matching publication figures
+\definecolor{accentnavy}{HTML}{0F2942}
+\definecolor{accentblue}{HTML}{0284C7}
+\definecolor{rulecol}{HTML}{CBD5E1}
+\definecolor{mutedgray}{HTML}{475569}
+\definecolor{colInt}{HTML}{0284C7}
+\definecolor{colLof}{HTML}{DC2626}
+\definecolor{colAm}{HTML}{D97706}
+\definecolor{colCon}{HTML}{7C3AED}
+\definecolor{colGreen}{HTML}{047857}
+\definecolor{absbg}{HTML}{F8FAFC}
+
+% Clean macros
+\newcommand{\gene}[1]{\textit{#1}}
+\newcommand{\newgene}[1]{\textcolor{accentblue}{\textbf{\textit{#1}}}}
+\newcommand{\lbf}{\log_{10}\mathrm{BF}}
+\newcommand{\lbfj}{\log_{10}\mathrm{BF}_{\mathrm{joint}}}
+\newcommand{\citesup}[1]{\textsuperscript{#1}}
+
+% Section typography (crisp sans-serif hierarchy, unnumbered)
+\titleformat{\section}
+  {\large\sffamily\bfseries\color{accentnavy}}
+  {}{0pt}{}
+\titleformat{\subsection}
+  {\normalsize\sffamily\bfseries\color{accentnavy}}
+  {}{0pt}{}
+\titleformat{\subsubsection}[runin]
+  {\small\sffamily\bfseries\color{accentnavy}}
+  {}{0pt}{}[.\;\;]
+
+\titlespacing*{\section}{0pt}{10pt}{3.5pt}
+\titlespacing*{\subsection}{0pt}{7.5pt}{2.2pt}
+\titlespacing*{\subsubsection}{0pt}{4.5pt}{0pt}
+
+% Running headers & footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{mutedgray}Rivas \textbar\ Bayesian Beta-Binomial Meta-Regression in Bipolar Disorder Exomes}
+\fancyhead[R]{\scriptsize\sffamily\color{mutedgray}Research Article}
+\fancyfoot[C]{\scriptsize\sffamily\color{mutedgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parskip}{2.0pt}
+\setlength{\parindent}{0pt}
+\linespread{1.015}
+
+\begin{document}
+
+% =========================================================================
+% FULL-WIDTH TITLE, AUTHOR, AFFILIATION & ABSTRACT BLOCK
+% =========================================================================
+\twocolumn[{%
+\begin{@twocolumnfalse}
+\thispagestyle{plain}
+\noindent\textcolor{accentnavy}{\rule{\textwidth}{1.8pt}}\par\vspace{6pt}
+\noindent{\scriptsize\sffamily\bfseries\color{accentblue} ARTICLE \hspace{6pt}\textbar\hspace{6pt} STATISTICAL GENETICS \& PSYCHIATRIC GENOMICS}\par\vspace{4pt}
+\noindent{\fontsize{17.5}{21}\selectfont\sffamily\bfseries\color{accentnavy} Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder}\par\vspace{7pt}
+\noindent{\normalsize\sffamily\bfseries\color{black} Manuel A. Rivas$^{1,*}$}\par\vspace{2.5pt}
+\noindent{\footnotesize\sffamily\color{mutedgray} $^{1}$Department of Biomedical Data Science, Stanford University, Stanford, CA, USA 94306.\par
+$^{*}$Correspondence: \href{mailto:mrivas@stanford.edu}{mrivas@stanford.edu}}\par\vspace{7pt}
+
+% Shaded Abstract Box
+\noindent\colorbox{absbg}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+\vspace{3pt}
+\noindent{\sffamily\bfseries\color{accentnavy}\small Abstract}\par\vspace{2pt}
+{\small\sffamily
+Whole-exome sequencing of bipolar disorder (BipEx v2: 64,435 cases and 168,101 controls) has identified 14 exome-wide significant loci using discrete gene-burden tests, yet hard-thresholded protein-truncating and missense masks discard continuous pathogenicity gradients, leave entire genes with zero qualifying missense sites tested, and dilute exonic truncating signals when intronic splice-site artifacts enter burden counts. Here we apply a pseudocount-free Bayesian Beta-Binomial meta-regression model to 6,657,621 linkage-disequilibrium-pruned ($|r| \le 0.05$) protein-altering coding variants across 18,035 autosomal genes, calibrated over 646 haplotype-coverage strata and cohort multi-carrier overdispersion ($\hat{\phi}_c = 18.72$). The model maintains a flat, length-invariant null across the exome (median $\lbfj = -0.494$; 0 of 291 giant coding genes with $n_g \ge 1{,}500$ surviving; \gene{TTN} $\lbfj = -1.07$), recovers 9 of the 14 established BipEx v2 browser genes at $\lbfj \ge 2.0$ (raw $\mathrm{BF}_{\mathrm{joint}} \ge 100$), and uncovers \textbf{eight new primary bipolar disorder risk genes} missed by BipEx v2---\newgene{ATP2A2} ($\lbfj = +3.92$), \newgene{NCOR1} ($+3.54$), \newgene{RBM12} ($+3.45$), \newgene{SLC8A2} ($+2.43$), \newgene{GRM7} ($+2.39$), \newgene{WNK2} ($+2.33$), \newgene{HDAC3} ($+2.15$), and \newgene{UPF1} ($+2.02$)---plus ultra-rare sensitivity discoveries \newgene{TMUB2} ($+2.58$) and \newgene{DGKB} ($+2.37$) at allele frequency $\mathrm{AF} \le 10^{-4}$. Exact four-axis $\lbf$ attribution shows that 87.5\% (7/8) of new genes are propelled by functional severity slopes (62.5\% AlphaMissense), contrasting with 75.0\% protein-truncating dominance among established BipEx v2 loci. Biologically, these newly discovered genes assemble directly into two false-discovery-rate-significant complexes tied to first-line mood stabilizers: the obligate \newgene{NCOR1}--\newgene{HDAC3} valproate epigenetic corepressor complex (450.8-fold enrichment, $q = 0.013$, 100\% new) and a three-engine neuronal $\mathrm{Ca}^{2+}$ clearance triad uniting \newgene{ATP2A2} (SERCA2, Mendelian Darier disease) and \newgene{SLC8A2} (NCX2) with \gene{ATP2B2} (PMCA2; 169.1-fold to 515.3-fold, $q = 0.0034$), alongside thyroid hormone signaling (29.4-fold, $q = 0.035$) and lithium-responsive \newgene{DGKB} diacylglycerol signaling.}
+\vspace{3pt}
+\end{minipage}}\par\vspace{7pt}
+\noindent\textcolor{rulecol}{\rule{\textwidth}{0.6pt}}\par\vspace{6pt}
+\end{@twocolumnfalse}
+}]
+
+% =========================================================================
+% INTRODUCTION
+% =========================================================================
+Bipolar disorder is a severe, recurrent psychiatric illness characterized by alternating manic and depressive episodes, affecting approximately 1--2\% of the global population with twin-based heritability estimates of 60--80\%\citesup{1,2}. Large-scale common-variant genome-wide association studies (GWAS) led by the Psychiatric Genomics Consortium (PGC) have mapped 298 genome-wide significant loci implicating synaptic transmission, voltage-gated calcium channels, and cortical GABAergic and medium spiny neurons\citesup{2,3}. Yet common non-coding associations rarely pinpoint unambiguous effector genes or druggable molecular mechanisms. Whole-exome sequencing (WES) directly interrogates rare protein-altering coding variation with large effect sizes: the initial Bipolar Exome (BipEx) study established \gene{AKAP11}---encoding an A-kinase anchoring protein bound to glycogen synthase kinase-3$\beta$ (GSK3$\beta$), a canonical molecular target of lithium---as a shared truncating-variant risk gene for bipolar disorder and schizophrenia\citesup{4}. The expanded BipEx v2 release aggregates 64,435 bipolar disorder cases and 168,101 controls across more than 32 million single-variant rows, reporting 14 exome-wide significant genes ($p < 2.5\times 10^{-6}$) on the public BipEx results browser (\url{https://bipex.broadinstitute.org/results}).
+
+Despite this landmark sample size, extracting rare coding genetic architecture through conventional gene-burden collapsing pipelines introduces inherent structural blind spots. Standard exome portals rely on separate, rigidly thresholded binary variant masks---combining protein-truncating variants (PTVs) in one mask and hard-cut missense pathogenicity (MPC) bins in another. Hard binary thresholds discard the rich continuous gradient of missense deleteriousness now resolvable with structure-informed predictors such as AlphaMissense\citesup{5} and hidden Markov model (HMM) regional evolutionary constraint\citesup{6}; they leave entire genes lacking qualifying regional MPC bins with zero missense variants tested; they prevent joint borrowing of strength across truncating, missense, and constrained coding classes within the same transcript; and they dilute genuine exonic loss-of-function enrichment whenever intronic splice-site variants with elevated control carrier counts enter a PTV mask.
+
+To overcome these limitations while preserving rigorous genome-wide calibration across imbalanced multi-cohort exome summary statistics ($1:2.6$ case-to-control ratio), we developed a pseudocount-free \textbf{Bayesian Beta-Binomial Meta-Regression} framework. Conditional on each variant's observed total minor allele count $m_i = y_i + c_i$, the model evaluates an exact Beta-Binomial likelihood that reduces identically to an exact Bernoulli likelihood for every singleton ($m_i = 1$), adjusts for multi-cohort differential coverage across discrete $(\mathrm{AN}_{\mathrm{case}}, \mathrm{AN}_{\mathrm{ctrl}})$ exposure strata, absorbs multi-carrier overdispersion through an empirically estimated concentration parameter $\phi_c$, and integrates all protein-altering coding variants within a gene through a unified linear log-odds risk model combining baseline intercept ($\alpha_g$), protein-truncating slope ($\beta_{\mathrm{LoF}}$), AlphaMissense severity slope ($\beta_{\mathrm{AM}}$), and evolutionary constraint slope ($\beta_{\mathrm{con}}$). Applied exome-wide to BipEx v2 after strictly protein-altering curation and ephemeral within-gene linkage disequilibrium (LD) pruning ($|r| \le 0.05$), our framework achieves flat, length-invariant calibration across all 18,035 autosomal coding genes, provides a complete head-to-head audit of all 14 BipEx v2 browser genes, and uncovers eight new primary bipolar disorder risk genes plus two ultra-rare sensitivity loci. Critically, exact four-axis $\lbf$ attribution and variant-level audits reveal both \emph{why} BipEx v2's discrete masks missed each locus and how these newly discovered genes converge onto the calcium-clearance, epigenetic valproate, thyroid-hormone, and lithium signaling pathways of bipolar disorder.
+
+% =========================================================================
+% RESULTS
+% =========================================================================
+\section{Results}
+
+\subsection{Length-invariant Bayesian Beta-Binomial calibration across 18,035 BipEx v2 genes}
+
+From 32,128,470 raw single-variant association rows in the public BipEx v2 meta-analysis release (64,435 cases and 168,101 controls), we constructed a strictly germline protein-altering coding universe across GENCODE v44 autosomal protein-coding transcripts, excluding 100\% of synonymous and intronic \texttt{splice\_region} annotations prior to calibration (Fig.~\ref{fig:workflow}a; Methods). Retaining rare coding alleles at primary pooled allele frequency $\mathrm{AF} \le 10^{-3}$ ($\mathrm{MAC}_{\mathrm{total}} \ge 1$) yielded 6,729,007 sites matched to AlphaMissense pathogenicity\citesup{5} and Regeneron Million Exome HMM regional evolutionary constraint probabilities (\texttt{prob\_0})\citesup{6}. To prevent correlated rare alleles on shared haplotypes from inflating multi-variant likelihoods, we performed ephemeral MAC-ordered greedy within-gene LD pruning against UK Biobank unphased exome genotype correlation matrices at $|r| \le 0.05$, removing 71,178 coupled coding variants (1.06\%) and retaining 6,657,621 independent sites across 18,035 genes with $n_g \ge 25$ variants (and 6,304,014 sites across 18,014 genes in a matched ultra-rare sensitivity scan at $\mathrm{AF} \le 10^{-4}$; Table~\ref{tab:calib}). Consistent with our somatic-hypermutation quality-control protocol, \gene{IGLL5} (chr22q11.22, $>99\%$ paralog identity with \gene{IGLL1}) was excluded prior to discovery and audited independently, confirming null calibration ($\lbfj = -0.15$ across 161 sites at $\mathrm{AF} \le 10^{-3}$; $+0.04$ across 155 sites at $\mathrm{AF} \le 10^{-4}$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_workflow_and_model.pdf}
+  \caption{\textbf{Workflow and mathematical architecture of pseudocount-free Bayesian Beta-Binomial meta-regression on BipEx v2.}
+  \textbf{a}, Five-stage analytical pipeline mapping 32.13 million raw BipEx v2 rows to 6,657,621 LD-pruned ($|r| \le 0.05$) protein-altering coding sites across 18,035 autosomal genes, 646 discrete $(\mathrm{AN}_1, \mathrm{AN}_0)$ exposure strata, cohort overdispersion $\hat{\phi}_c = 18.72$, exact Laplace Bayesian model averaging (BMA) across $M_1$--$M_7 \times \{0.25, 0.50, 1.00\}$, and four-axis atomic $\lbf$ attribution.
+  \textbf{b}, Length-invariant exome-wide calibration of Bayesian $\lbfj$ across all 18,035 BipEx v2 genes plotted against LD-pruned coding variant count $n_g$: median $\lbfj$ curves at $\mathrm{AF} \le 10^{-3}$ (solid cerulean, shaded 5th--95th percentile null envelope) and $\mathrm{AF} \le 10^{-4}$ (dashed teal) remain flat below zero across three orders of magnitude in gene size, with 0 of 291 giant coding genes ($n_g \ge 1{,}500$; \gene{TTN} $n_g = 21{,}250$, $\lbfj = -1.07$) crossing $\lbfj \ge 2.0$, while the 16 positive germline risk genes (squares: 8 new beyond BipEx v2; circles: 8 established BipEx v2) rise decisively above threshold.
+  \textbf{c}, Continuous functional severity curves fitted via $\theta_i = \alpha_g + \beta_{\mathrm{AM}} x_{\mathrm{AM},i}$ (curves) overlaid on empirical BipEx v2 missense bin odds ratios (circles) for three newly discovered risk genes (\newgene{HDAC3}, \newgene{ATP2A2}, and \newgene{SLC8A2}), showing how continuous meta-regression captures pathogenic gradients across the 48--92\% of $\mathrm{AM} \ge 0.56$ variants discarded by rigid BipEx MPC thresholds.}
+  \label{fig:workflow}
+\end{figure*}
+
+Calibrating the exact pseudocount-free Beta-Binomial likelihood across 646 empirical-Bayes ridge-regularized $(\mathrm{AN}_{\mathrm{case}}, \mathrm{AN}_{\mathrm{ctrl}})$ exposure strata ($\kappa = 25$) with bulk score centering and marginal multi-carrier concentration $\hat{\phi}_c = 18.72$ (intra-variant correlation $\hat{\rho}_c = 0.0507$; empirical-Bayes background null intercept s.d.\ $\hat{\tau}_0 = 0.025$) produced a tightly controlled, length-invariant null distribution across the entire autosomal exome (median $\lbfj = -0.494$, 95th percentile $= +0.174$, 99th percentile $= +0.805$; Fig.~\ref{fig:workflow}b and Table~\ref{tab:calib}). Across all 291 giant coding genes containing $n_g \ge 1{,}500$ LD-pruned variants at $\mathrm{AF} \le 10^{-3}$ (239 at $\mathrm{AF} \le 10^{-4}$), not a single gene crossed $\lbfj \ge 2.0$ (0/291 and 0/239; \gene{TTN} $n_g = 21{,}250$, $\lbfj = -1.07$). Across the exome, 21 genes exceeded $\lbfj \ge 2.0$ (corresponding to raw $\mathrm{BF}_{\mathrm{joint}} \ge 100$) at $\mathrm{AF} \le 10^{-3}$, including 11 at $\lbfj \ge 3.0$ (raw $\mathrm{BF} \ge 1{,}000$) and 6 at $\lbfj \ge 4.0$ (raw $\mathrm{BF} \ge 10{,}000$; Fig.~\ref{fig:scan}a).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Exome-wide calibration and discovery summary for Bayesian Beta-Binomial meta-regression on BipEx v2 (64,435 cases vs.\ 168,101 controls).}}
+\label{tab:calib}
+\scriptsize\sffamily
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.18}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{AF threshold} & \textbf{LD-pruned sites} & \textbf{Genes} & \textbf{AN strata} & $\hat{\phi}_c$ ($\hat{\rho}_c$) & $\hat{\tau}_0$ & \textbf{Giants surviving} & \textbf{Median / 99th $\lbfj$} & \textbf{$\lbfj \ge 2/3/4$} & \textbf{Clean risk hits} & \textbf{New beyond BipEx v2} \\
+\midrule
+$\mathrm{AF} \le 10^{-3}$ (Primary)     & 6,657,621 & 18,035 & 646 & 18.72 (0.0507) & 0.025 & $\mathbf{0} / 291$ & $-0.494$ / $+0.805$ & $\mathbf{21} / 11 / 6$ & $\mathbf{16}$ & $\mathbf{8}$ \\
+$\mathrm{AF} \le 10^{-4}$ (Sensitivity) & 6,304,014 & 18,014 & 472 & 17.30 (0.0546) & 0.025 & $\mathbf{0} / 239$ & $-0.453$ / $+0.841$ & $\mathbf{20} / 10 / 5$ & $\mathbf{18}$ & $\mathbf{9}$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Head-to-head comparison with BipEx v2 and discovery of eight new bipolar risk genes}
+
+Inspecting the sign of each discovery's primary maximum \emph{a posteriori} (MAP) parameter cleanly partitioned the 21 loci at $\mathrm{AF} \le 10^{-3}$ into \textbf{16 positive germline risk genes} (case-enriched: $\hat{\alpha}_g > 0$ or primary $\hat{\beta}_k > 0$) and \textbf{5 negative-direction control-enriched loci} (\gene{TLR1}, \gene{IRAK2}, \gene{TRIM6-TRIM34}, \gene{TRIM38}, and \gene{NHP2}; audited below). To benchmark our model directly against the official BipEx v2 gene-burden analysis, we cross-referenced all 14 exome-wide significant genes ($p_{\min} < 2.5\times 10^{-6}$) reported on \url{https://bipex.broadinstitute.org/results} (Fig.~\ref{fig:scan}b and Table~\ref{tab:portal14}). Our Bayesian model decisively recovered \textbf{8 of 14} BipEx v2 browser hits at $\mathrm{AF} \le 10^{-3}$---\gene{AKAP11} ($\lbfj = +8.08$), \gene{DOP1A} ($+6.58$), \gene{KDM5B} ($+6.55$), \gene{SHANK1} ($+4.32$), \gene{RB1CC1} ($+4.23$), \gene{ATP2B2} ($+4.19$), \gene{EIF4A2} ($+3.18$), and \gene{ATP9A} ($+2.18$)---and \textbf{9 of 14} when including ultra-rare \gene{SP4} ($\lbfj = +1.94$ at $\mathrm{AF} \le 10^{-3}$; $+2.11$ at $\mathrm{AF} \le 10^{-4}$ via joint \texttt{AM+pLoF} $\lbf_{M_5} = +3.22$). Two additional BipEx v2 loci showed clear positive sub-threshold Bayesian evidence at $\mathrm{AF} \le 10^{-4}$ (\gene{TERF2} $\lbfj = +1.48$; \gene{CUL1} $+1.45$), while \gene{CRACDL} ($+0.15$), \gene{EIF4E2} ($-0.55$), and \gene{FRYL} ($-0.69$) attenuated under $\hat{\phi}_c = 18.72$ multi-carrier overdispersion because their BipEx v2 burden statistics rely on very narrow MPC bins or few multi-carrier alleles (Table~\ref{tab:portal14}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_exome_scan_and_bipex2.pdf}
+  \caption{\textbf{Exome-wide Bayesian Beta-Binomial Meta-Regression scan of BipEx v2, head-to-head BipEx v2 comparison, and ultra-rare directional stability.}
+  \textbf{a}, Autosomal exome-wide Manhattan plot of Bayesian $\lbfj$ across all 18,035 LD-pruned protein-coding genes ($\mathrm{AF} \le 10^{-3}$). Squares mark the eight newly discovered primary bipolar disorder risk genes (*), circles mark established BipEx v2 hits recovered, diamonds mark ultra-rare sensitivity discoveries ($\mathrm{AF} \le 10^{-4}$, $\dagger$: \newgene{DGKB} on chr7 and \newgene{TMUB2} on chr17), colored by primary four-axis driver; open inverted triangles mark negative-direction control-enriched loci.
+  \textbf{b}, Head-to-head comparison of official BipEx v2 browser minimum burden $-\log_{10}(p_{\min})$ versus Bayesian $\lbfj$ across all 16 positive germline risk genes ($\mathrm{AF} \le 10^{-3}$), three ultra-rare sensitivity discoveries (\newgene{DGKB}$^\dagger$, \newgene{TMUB2}$^\dagger$, \gene{SP4}$^\dagger$), and five attenuated BipEx v2 portal genes (open gray circles). The shaded upper-left quadrant isolates the eight new primary bipolar disorder risk genes plus \newgene{DGKB}$^\dagger$ and \newgene{TMUB2}$^\dagger$ missed by the BipEx v2 exome-wide threshold ($p < 2.5\times 10^{-6}$, vertical dashed line).
+  \textbf{c}, Directional stability between primary $\mathrm{AF} \le 10^{-3}$ and ultra-rare $\mathrm{AF} \le 10^{-4}$ thresholds: positive germline risk genes track tightly along the identity line (or strengthen, as in \newgene{DGKB}$^\dagger$ and \newgene{TMUB2}$^\dagger$), whereas all five control-enriched negative-direction loci (\gene{TLR1}, \gene{IRAK2}, \gene{TRIM6-TRIM34}, \gene{TRIM38}, and \gene{NHP2}) collapse below $\lbfj = 2.0$ at $\mathrm{AF} \le 10^{-4}$.}
+  \label{fig:scan}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Head-to-head comparison of all 14 exome-wide significant BipEx v2 browser genes ($p_{\min} < 2.5\times 10^{-6}$) against Bayesian Beta-Binomial meta-regression.}}
+\label{tab:portal14}
+\scriptsize\sffamily
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.14}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrll@{}}
+\toprule
+\textbf{BipEx v2 gene} & \textbf{BipEx $p_{\min}$} & \textbf{BipEx $p_{\mathrm{PTV}}$} & \textbf{BipEx $p_{\mathrm{mis}}$} & $\lbfj$ ($10^{-3}$) & $\lbfj$ ($10^{-4}$) & \textbf{Bayesian 4-axis driver profile} & \textbf{Comparison status} \\
+\midrule
+\gene{RB1CC1} & $8.91\times 10^{-12}$ & $4.31\times 10^{-10}$ & $0.0175$ & \textbf{+4.23} & \textbf{+3.83} & \textcolor{colLof}{\textbf{Slope of pLoF}} ($\lbf_{M_1}=+5.38$) & \textcolor{colGreen}{\textbf{Recovered ($\lbfj \ge 2$)}} \\
+\gene{ATP2B2} & $1.34\times 10^{-11}$ & $2.14\times 10^{-4}$  & $3.05\times 10^{-8}$ & \textbf{+4.19} & \textbf{+4.27} & \textcolor{colAm}{\textbf{Slope of AM}} + pLoF + Intercept & \textcolor{colGreen}{\textbf{Recovered ($\lbfj \ge 2$)}} \\
+\gene{AKAP11} & $2.33\times 10^{-11}$ & $2.33\times 10^{-11}$ & NA & \textbf{+8.08} & \textbf{+7.59} & \textcolor{colLof}{\textbf{Slope of pLoF}} ($\lbf_{M_1}=+9.18$) & \textcolor{colGreen}{\textbf{Recovered ($\lbfj \ge 2$)}} \\
+\gene{DOP1A}  & $9.54\times 10^{-9}$  & $9.54\times 10^{-9}$  & $0.559$ & \textbf{+6.58} & \textbf{+7.56} & \textcolor{colLof}{\textbf{Slope of pLoF}} ($\lbf_{M_1}=+7.78$) & \textcolor{colGreen}{\textbf{Recovered ($\lbfj \ge 2$)}} \\
+\gene{SHANK1} & $1.23\times 10^{-8}$  & $4.59\times 10^{-8}$  & $0.367$ & \textbf{+4.32} & \textbf{+4.45} & \textcolor{colLof}{\textbf{Slope of pLoF}} ($\lbf_{M_1}=+5.10$) & \textcolor{colGreen}{\textbf{Recovered ($\lbfj \ge 2$)}} \\
+\gene{KDM5B}  & $1.92\times 10^{-8}$  & $2.82\times 10^{-8}$  & $0.504$ & \textbf{+6.55} & \textbf{+6.96} & \textcolor{colLof}{\textbf{Slope of pLoF}} + Intercept + AM & \textcolor{colGreen}{\textbf{Recovered ($\lbfj \ge 2$)}} \\
+\gene{TERF2}  & $6.62\times 10^{-8}$  & $2.35\times 10^{-5}$  & $1.83\times 10^{-3}$ & $+0.96$ & $+1.48$ & Slope of AM (sub-threshold at $10^{-4}$) & Sub-threshold positive support \\
+\gene{ATP9A}  & $7.25\times 10^{-8}$  & $5.54\times 10^{-6}$  & $3.73\times 10^{-3}$ & \textbf{+2.18} & \textbf{+2.47} & \textcolor{colLof}{\textbf{Slope of pLoF}} ($\lbf_{M_1}=+2.77$) & \textcolor{colGreen}{\textbf{Recovered ($\lbfj \ge 2$)}} \\
+\gene{CUL1}   & $1.19\times 10^{-7}$  & $1.87\times 10^{-3}$  & $4.29\times 10^{-5}$ & $+1.30$ & $+1.45$ & Slope of AM + pLoF (sub-threshold) & Sub-threshold positive support \\
+\gene{EIF4A2} & $3.07\times 10^{-7}$  & $1.43\times 10^{-4}$  & $1.48\times 10^{-3}$ & \textbf{+3.18} & \textbf{+3.31} & \textcolor{colInt}{\textbf{Baseline Intercept}} ($\lbf_\alpha=+3.22$) & \textcolor{colGreen}{\textbf{Recovered ($\lbfj \ge 2$)}} \\
+\gene{EIF4E2} & $5.14\times 10^{-7}$  & $0.969$ & $5.15\times 10^{-7}$ & $-0.55$ & $-0.52$ & Narrow MPC missense bin & Attenuated under $\hat{\phi}_c = 18.72$ \\
+\gene{SP4}    & $1.16\times 10^{-6}$  & $1.13\times 10^{-4}$  & $9.44\times 10^{-3}$ & $+1.94$ & \textbf{+2.11} & \textcolor{colLof}{\textbf{Slope of pLoF}} + AM ($\lbf_{M_5}=+3.22$) & \textcolor{colGreen}{\textbf{Recovered at $\mathrm{AF} \le 10^{-4}$}} \\
+\gene{FRYL}   & $1.45\times 10^{-6}$  & $1.45\times 10^{-6}$  & $0.273$ & $-0.69$ & $-0.80$ & Sparse multi-carrier PTV counts & Attenuated under $\hat{\phi}_c = 18.72$ \\
+\gene{CRACDL} & $1.84\times 10^{-6}$  & $1.84\times 10^{-6}$  & $0.702$ & $+0.15$ & $+0.20$ & Sparse multi-carrier PTV counts & Attenuated under $\hat{\phi}_c = 18.72$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Crucially, the remaining \textbf{8 positive germline risk genes at $\mathrm{AF} \le 10^{-3}$ represent new bipolar disorder discoveries missed by BipEx v2} ($p_{\min} \ge 2.5\times 10^{-6}$; Fig.~\ref{fig:scan}a,b and Table~\ref{tab:novel}): \newgene{ATP2A2} ($\lbfj = +3.92$, raw $\mathrm{BF} \approx 8{,}400$; BipEx v2 $p_{\min} = 4.41\times 10^{-4}$), \newgene{NCOR1} ($+3.54$, raw $\mathrm{BF} \approx 3{,}470$; BipEx v2 $p_{\min} = 0.0280$), \newgene{RBM12} ($+3.45$, raw $\mathrm{BF} \approx 2{,}790$; BipEx v2 $p_{\min} = 1.15\times 10^{-4}$), \newgene{SLC8A2} ($+2.43$; BipEx v2 $p_{\min} = 0.0134$), \newgene{GRM7} ($+2.39$; BipEx v2 $p_{\min} = 0.146$), \newgene{WNK2} ($+2.33$; BipEx v2 $p_{\min} = 0.0635$), \newgene{HDAC3} ($+2.15$; BipEx v2 $p_{\min} = 8.77\times 10^{-6}$), and \newgene{UPF1} ($+2.02$; BipEx v2 $p_{\min} = 0.105$). Seven of these eight new primary discoveries maintained or strengthened their $\lbfj$ in the stricter ultra-rare sensitivity scan ($\mathrm{AF} \le 10^{-4}$; Fig.~\ref{fig:scan}c), while \newgene{HDAC3} retained strong positive support ($\lbfj = +1.73$ across just 131 ultra-rare coding sites). Moreover, restricting to $\mathrm{AF} \le 10^{-4}$ elevated two additional biologically compelling new bipolar risk genes past $\lbfj \ge 2.0$: endoplasmic reticulum ubiquitin-like protein \newgene{TMUB2} ($\lbfj = +0.70 \to +2.58$; BipEx v2 $p_{\min} = 0.0110$) and diacylglycerol kinase $\beta$ (\newgene{DGKB}, $\lbfj = +1.77 \to +2.37$; BipEx v2 $p_{\min} = 2.56\times 10^{-3}$).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Eight new primary bipolar disorder risk genes ($\mathrm{AF} \le 10^{-3}$) missed by the BipEx v2 browser, plus ultra-rare sensitivity discoveries ($\mathrm{AF} \le 10^{-4}$), with exact four-axis $\lbf$ attribution and variant-level audit.}}
+\label{tab:novel}
+\scriptsize\sffamily
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\textwidth}{lccccY}
+\toprule
+\textbf{New gene} & \textbf{BipEx $p_{\min}$} & $\lbfj$ ($10^{-3}$/$10^{-4}$) & Atomic $\lbf$ $(\alpha, M_1, M_2, M_3)$ & \textbf{Primary driver(s)} & \textbf{Neurobiology \& variant-level reason missed by BipEx v2 browser} \\
+\midrule
+\newgene{ATP2A2} & $4.41\times 10^{-4}$ & \textbf{+3.92} / +3.89 & $(\mathbf{+1.49}, +0.23, \mathbf{+2.89}, \mathbf{+1.16})$ & \textcolor{colAm}{\textbf{AM}} + \textcolor{colInt}{\textbf{Int}} + \textcolor{colCon}{\textbf{Con}} & ER $\mathrm{Ca}^{2+}$-ATPase (SERCA2); causes Mendelian Darier disease (4.3$\times$ bipolar risk\citesup{7}) \& PGC GWAS locus; completes neuronal $\mathrm{Ca}^{2+}$ clearance triad with \gene{ATP2B2} \& \newgene{SLC8A2}. Hard MPC mask dropped 54/102 (53\%) $\mathrm{AM} \ge 0.56$ sites ($\mathrm{AM} \ge 0.85$ $\mathrm{OR}=2.61$; pLoF $\mathrm{OR}=3.64$; $\lbf_{M_7}=+3.27$). \\
+\newgene{NCOR1} & $0.0280$ & \textbf{+3.54} / +3.58 & $(-0.95, \mathbf{+4.71}, -0.68, -0.53)$ & \textcolor{colLof}{\textbf{pLoF slope}} & Nuclear receptor corepressor forming obligate deacetylase-activating complex with \newgene{HDAC3} (valproate target). Strictly exonic coding pLoF singletons show 19 case vs.\ 4 ctrl carriers ($\mathrm{OR}=11.56$, $\hat{\beta}_{\mathrm{LoF}}=+1.37$); buried on BipEx v2 ($32$ vs.\ $69$) by two intronic splice-acceptor sites adding 55 control carriers. \\
+\newgene{RBM12} & $1.15\times 10^{-4}$ & \textbf{+3.45} / +3.39 & $(-0.77, \mathbf{+2.08}, \mathbf{+2.49}, -0.34)$ & \textcolor{colAm}{\textbf{AM}} + \textcolor{colLof}{\textbf{pLoF}} & Familial psychosis \& bipolar disorder RNA-binding protein\citesup{8}. BipEx v2 dropped 135/147 (92\%) $\mathrm{AM} \ge 0.56$ sites ($p_{\mathrm{mis}}=0.320$); joint \texttt{AM+pLoF} meta-regression ($\lbf_{M_5}=+4.60$) unites pLoF ($\mathrm{OR}=3.01$) and $\mathrm{AM} \ge 0.85$ missense ($\mathrm{OR}=1.44$). \\
+\newgene{SLC8A2} & $0.0134$ & \textbf{+2.43} / +2.46 & $(-0.21, -0.07, \mathbf{+3.13}, -0.35)$ & \textcolor{colAm}{\textbf{AM slope}} & Brain-specific $\mathrm{Na}^+/\mathrm{Ca}^{2+}$ exchanger (NCX2) mediating rapid presynaptic $\mathrm{Ca}^{2+}$ clearance \& hippocampal plasticity\citesup{9}. Pure AM slope ($\hat{\beta}_{\mathrm{AM}}=+0.31$; benign $\mathrm{OR}=0.77 \to \mathrm{AM}\ge 0.85$ $\mathrm{OR}=2.00$); BipEx v2 dropped 77/110 (70\%) $\mathrm{AM} \ge 0.56$ sites. \\
+\newgene{GRM7} & $0.146$ & \textbf{+2.39} / +2.52 & $(\mathbf{+1.18}, +0.11, \mathbf{+1.04}, \mathbf{+1.34})$ & \textcolor{colCon}{\textbf{Con}} + \textcolor{colInt}{\textbf{Int}} + \textcolor{colAm}{\textbf{AM}} & Presynaptic metabotropic glutamate receptor 7 (mGluR7) governing corticolimbic glutamate release \& mood circuitry\citesup{17}. BipEx v2 tested \textbf{0 missense variants} (\texttt{mis\_p = NA}; 179/179 $\mathrm{AM}\ge 0.56$ dropped); rescued via constraint (\texttt{prob\_0} $\ge 0.50$ $\mathrm{OR}=2.45$) + intercept + AM ($\lbf_{M_7}=+2.16$). \\
+\newgene{WNK2} & $0.0635$ & \textbf{+2.33} / +2.51 & $(-1.01, -0.21, \mathbf{+3.19}, -0.51)$ & \textcolor{colAm}{\textbf{AM slope}} & Neuron-enriched chloride-sensing kinase phosphorylating SPAK/OSR1 to control KCC2/NKCC1 \& cortical $\mathrm{GABA_A}$ inhibition polarity\citesup{10}. BipEx v2 tested \textbf{0 missense variants} (\texttt{mis\_p = NA}; 213/213 $\mathrm{AM}\ge 0.56$ dropped); AM slope separates benign ($\mathrm{OR}=0.86$) from $\mathrm{AM} \ge 0.85$ ($\mathrm{OR}=1.65$). \\
+\newgene{HDAC3} & $8.77\times 10^{-6}$ & \textbf{+2.15} / +1.73 & $(\mathbf{+1.25}, -0.08, \mathbf{+1.66}, -0.17)$ & \textcolor{colAm}{\textbf{AM}} + \textcolor{colInt}{\textbf{Int}} & Histone deacetylase 3; obligate catalytic partner of \newgene{NCOR1} and direct molecular target of \textbf{valproate}\citesup{11,12}. Just missed BipEx v2 threshold after MPC dropped 31/65 (48\%) $\mathrm{AM} \ge 0.56$ sites; steep gradient from benign ($\mathrm{OR}=1.07$) to $\mathrm{AM}\ge 0.85$ ($\mathrm{OR}=3.28$). \\
+\newgene{UPF1} & $0.105$ & \textbf{+2.02} / +2.21 & $(\mathbf{+2.35}, -0.05, -0.51, -0.56)$ & \textcolor{colInt}{\textbf{Intercept}} & Master RNA helicase of nonsense-mediated mRNA decay (NMD; $\mathrm{pLI}=1.0$, only 3 pLoFs across 232,536 exomes), pairing with \gene{EIF4A2}. Rescued by uniform coding risk elevation ($\hat{\alpha}=+0.38$; 83/123 $\mathrm{AM}\ge 0.56$ dropped by BipEx v2). \\
+\midrule
+\newgene{TMUB2}$^\dagger$ & $0.0110$ & +0.70 / \textbf{+2.58} & $(-0.36, \mathbf{+3.55}, -0.44, +0.02)$ & \textcolor{colLof}{\textbf{pLoF slope}} & ER transmembrane ubiquitin-like domain protein. Rescued at $\mathrm{AF} \le 10^{-4}$ once one higher-frequency frameshift (\texttt{chr17:44189032:GC:G}, $30/123$, $\mathrm{AF}=3.63\times 10^{-4}$) is excluded, revealing 18 ultra-rare pLoFs (31 case vs.\ 19 ctrl, $\mathrm{OR}=3.97$). \\
+\newgene{DGKB}$^\dagger$ & $2.56\times 10^{-3}$ & +1.77 / \textbf{+2.37} & $(\mathbf{+1.27}, +0.11, \mathbf{+1.64}, +0.19)$ & \textcolor{colAm}{\textbf{AM}} + \textcolor{colInt}{\textbf{Int}} & Diacylglycerol kinase $\beta$ terminating $\mathrm{IP}_3$/DAG/PKC signaling; knockout mice display \textbf{lithium-sensitive} mania-like behavior\citesup{13} \& PGC GWAS locus. BipEx v2 dropped 78/95 (82\%) $\mathrm{AM} \ge 0.56$ sites; ultra-rare $\mathrm{AM}\ge 0.85$ $\mathrm{OR}=1.74$, pLoF $\mathrm{OR}=2.37$. \\
+\bottomrule
+\multicolumn{6}{@{}p{\textwidth}@{}}{\scriptsize Atomic scores show $\log_{10}\mathrm{BF}$ for Baseline Intercept ($\alpha$), Slope of pLoF ($M_1$), Slope of AlphaMissense ($M_2$), and Slope of Constraint ($M_3$) at each gene's discovery threshold ($^\dagger\mathrm{AF} \le 10^{-4}$).}
+\end{tabularx}
+\end{table*}
+
+\subsection{Four-axis \texorpdfstring{$\lbf$}{log10 BF} attribution exposes a structural shift toward continuous missense risk}
+
+A defining advantage of Bayesian Beta-Binomial meta-regression over binary collapsing tests is that every gene's omnibus evidence can be decomposed cleanly into four atomic single-axis $\lbf$ components---uniform baseline coding elevation ($\lbf_\alpha$), protein-truncating slope ($\lbf_{M_1}$), AlphaMissense severity slope ($\lbf_{M_2}$), and evolutionary constraint slope ($\lbf_{M_3}$)---alongside joint multi-slope synergy models ($M_4$--$M_7$). Performing this attribution across all positive germline risk discoveries revealed a sharp architectural split between established BipEx v2 loci and our newly discovered genes (Fig.~\ref{fig:drivers}a,b).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_four_axis_drivers.pdf}
+  \caption{\textbf{Four-axis atomic $\lbf$ attribution uncovers a structural dichotomy between established BipEx v2 hits and newly discovered bipolar risk genes.}
+  \textbf{a}, Complete atomic $\lbf$ profile across all 19 positive germline risk genes (10 newly discovered genes including \newgene{TMUB2}$^\dagger$ and \newgene{DGKB}$^\dagger$, top blue-boxed block; 9 established BipEx v2 browser hits recovered including \gene{SP4}$^\dagger$, bottom block), displaying Baseline Intercept ($\lbf_\alpha$), Slope of pLoF ($\lbf_{M_1}$), Slope of AlphaMissense ($\lbf_{M_2}$), Slope of Constraint ($\lbf_{M_3}$), peak multi-slope model ($\lbf_{M_4\text{--}M_7}$), and omnibus $\lbfj$. Colored dots left of each gene indicate primary driver assignment.
+  \textbf{b}, Primary driver share comparing established BipEx v2 hits ($n = 8$ at $\mathrm{AF} \le 10^{-3}$: 75.0\% pLoF slope) against newly discovered risk genes ($n = 8$: 62.5\% AlphaMissense slope, 87.5\% functional slope-driven overall).
+  \textbf{c}, Multi-axis synergy lift comparing the best single-axis slope ($\lbf_{M_1\text{--}M_3}$, open circles) against the best joint multi-slope model ($\lbf_{M_4\text{--}M_7}$, filled circles), highlighting large joint gains in \newgene{RBM12} ($+2.11$ under $M_5$), \gene{ATP2B2} ($+1.37$), \gene{KDM5B} ($+0.87$), and \newgene{GRM7} ($+0.82$ under $M_7$).}
+  \label{fig:drivers}
+\end{figure*}
+
+Among the 8 established BipEx v2 browser hits recovered at $\mathrm{AF} \le 10^{-3}$, \textbf{75.0\% (6/8)} are dominated by the \textcolor{colLof}{\textbf{Slope of pLoF}} (\gene{AKAP11} $\lbf_{M_1} = +9.18$, \gene{DOP1A} $+7.78$, \gene{RB1CC1} $+5.38$, \gene{SHANK1} $+5.10$, \gene{KDM5B} $+4.06$, and \gene{ATP9A} $+2.77$), with only one led by AlphaMissense (\gene{ATP2B2}, $\lbf_{M_2} = +2.66$, co-driven by pLoF $+1.47$ and intercept $+1.40$) and one by Baseline Intercept (\gene{EIF4A2}, $\lbf_\alpha = +3.22$). In stark contrast, among the \textbf{8 newly discovered bipolar disorder risk genes}, \textcolor{colAm}{\textbf{Slope of AlphaMissense}} is the primary driver in \textbf{62.5\% (5/8)}---\newgene{ATP2A2} ($\lbf_{M_2} = +2.89$), \newgene{RBM12} ($+2.49$), \newgene{SLC8A2} ($+3.13$), \newgene{WNK2} ($+3.19$), and \newgene{HDAC3} ($+1.66$)---joined by \textcolor{colLof}{\textbf{Slope of pLoF}} in \newgene{NCOR1} ($+4.71$), \textcolor{colCon}{\textbf{Slope of Constraint}} in \newgene{GRM7} ($+1.34$), and \textcolor{colInt}{\textbf{Baseline Intercept}} in \newgene{UPF1} ($+2.35$). Altogether, 87.5\% (7/8) of new primary discoveries are propelled by functional severity slopes, and half (4/8 versus 2/8 among established hits) exhibit multi-axis synergy across $M_4$--$M_7$ (Fig.~\ref{fig:drivers}c). Most prominently, in \newgene{RBM12}, uniting moderate individual pLoF ($\lbf_{M_1} = +2.08$) and AlphaMissense ($\lbf_{M_2} = +2.49$) signals under joint model $M_5$ (\texttt{AM+pLoF}) boosts slope support by $+2.11$ orders of magnitude to $\lbf_{M_5} = +4.60$ (raw $\mathrm{BF}_{M_5} \approx 39{,}800$).
+
+\subsection{Variant-level anatomy of three structural blind spots in BipEx v2 burden masks}
+
+To verify directly from the underlying BipEx v2 variant records why discrete gene-burden tests failed to detect these eight genes, we audited every coding variant's AlphaMissense score, evolutionary constraint (\texttt{prob\_0}), consequence class, and BipEx v2 \texttt{missense\_passing} flag (Fig.~\ref{fig:blindspots}). Every new discovery maps cleanly to one of three reproducible blind spots of hard-thresholded burden masks:
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_blindspot_anatomy.pdf}
+  \caption{\textbf{Variant-level anatomy of the three structural blind spots in BipEx v2 discrete exome burden masks.}
+  \textbf{a}, Blind spot 1 (threshold truncation): empirical case-enrichment odds ratios (with 95\% Wald confidence intervals relative to gene exposure ratio $\mathrm{AN}_1/\mathrm{AN}_0$) across four AlphaMissense tiers ($<0.34$, $0.34$--$0.56$, $0.56$--$0.85$, $\ge 0.85$) for \newgene{HDAC3}, \newgene{ATP2A2}, \newgene{SLC8A2}, \newgene{DGKB}$^\dagger$, and \newgene{RBM12}, revealing monotonic risk escalation across pathogenic missense alleles.
+  \textbf{b}, Percentage of pathogenic missense variants ($\mathrm{AM} \ge 0.56$) kept (emerald) versus discarded (coral) by BipEx v2's rigid MPC missense mask across eight newly discovered genes, ranging from 48\% (\newgene{HDAC3}) and 53\% (\newgene{ATP2A2}) to 92\% (\newgene{RBM12}) and 100\% (\newgene{WNK2}, \newgene{GRM7}; \texttt{mis\_p = NA}).
+  \textbf{c}, Blind spot 2 (empty missense masks): empirical OR trajectories for \newgene{WNK2} across AlphaMissense tiers ($\mathrm{OR} = 0.86 \to 1.65$) and \newgene{GRM7} across HMM evolutionary constraint \texttt{prob\_0} tiers ($<0.25, 0.25$--$0.50, 0.50$--$0.75, \ge 0.75$; combined $\texttt{prob\_0} \ge 0.50$ $\mathrm{OR} = 2.45$, 33 cases vs.\ 33 controls), both untested for missense burden on the BipEx v2 browser.
+  \textbf{d}, Blind spot 3 (mask dilution and frequency masking): in \newgene{NCOR1}, strictly exonic pLoF singletons yield $\mathrm{OR} = 11.56$ (19 cases vs.\ 4 controls; $\lbf_{M_1} = +4.71$), whereas BipEx v2's PTV mask pools two intronic splice-acceptor sites adding 55 control carriers (32 vs.\ 69; $\mathrm{OR} = 1.13$, $p = 0.028$); in \newgene{TMUB2}$^\dagger$, excluding a single higher-frequency frameshift (30 cases vs.\ 123 controls at $\mathrm{AF} = 3.63\times 10^{-4}$) reveals 18 ultra-rare pLoFs at $\mathrm{OR} = 3.97$ ($\lbf_{M_1} = +3.55$).}
+  \label{fig:blindspots}
+\end{figure*}
+
+\subsubsection{Blind spot 1: threshold truncation of continuous AlphaMissense gradients}
+Across \newgene{HDAC3}, \newgene{ATP2A2}, \newgene{SLC8A2}, \newgene{RBM12}, and ultra-rare \newgene{DGKB}, empirical case-enrichment odds ratios climb monotonically from near-unity among benign substitutions ($\mathrm{AM} < 0.34$) to strongly elevated risk among pathogenic ($\mathrm{AM} \in [0.56, 0.85)$) and highly pathogenic ($\mathrm{AM} \ge 0.85$) missense variants (Fig.~\ref{fig:blindspots}a): \newgene{HDAC3} rises from $\mathrm{OR} = 1.07$ ($44$ case / $99$ control alleles) to $1.54$ ($16/25$) and $3.28$ ($30/22$); \newgene{ATP2A2} rises from $1.11$ ($388/849$) to $1.24$ ($21/41$) and $2.61$ ($42/39$, alongside 10 pLoFs at $\mathrm{OR} = 3.64$); \newgene{SLC8A2} climbs from $0.77$ ($200/622$) to $1.12$ ($38/81$) and $2.00$ ($51/61$); \newgene{DGKB} rises from $0.93$ ($265/681$) to $1.25$ ($20/38$) and $1.65$ ($36/52$, rising to $1.74$ at $\mathrm{AF} \le 10^{-4}$); and \newgene{RBM12} climbs from $0.77$ ($637/2{,}018$) to $1.44$ ($85/144$). Yet BipEx v2's rigid MPC threshold discarded 47.7\% of $\mathrm{AM} \ge 0.56$ sites in \newgene{HDAC3} (31/65 dropped), 52.9\% in \newgene{ATP2A2} (54/102), 70.0\% in \newgene{SLC8A2} (77/110), 82.1\% in \newgene{DGKB} (78/95), and 91.8\% in \newgene{RBM12} (135/147; Fig.~\ref{fig:blindspots}b). By weighting every missense variant continuously along $x_{\mathrm{AM},i} = -\ln(1 - \tilde{p}_{\mathrm{AM},i})$ while using benign substitutions within the same gene as an internal baseline reference, Bayesian meta-regression captures the complete severity gradient (Fig.~\ref{fig:workflow}c).
+
+\subsubsection{Blind spot 2: empty missense masks (\texttt{mis\_p = NA})}
+In \newgene{WNK2} and \newgene{GRM7}, the BipEx v2 browser lacked qualifying MPC regional bins altogether, recording \texttt{mis\_p = NA} and testing literally \textbf{zero missense variants} (dropping 213/213 and 179/179 $\mathrm{AM} \ge 0.56$ sites, respectively; Fig.~\ref{fig:blindspots}b). Directly inspecting the LD-pruned coding alleles exposes crisp severity gradients (Fig.~\ref{fig:blindspots}c): \newgene{WNK2} increases cleanly from $\mathrm{OR} = 0.86$ across 1,036 benign sites ($2{,}804$ case / $7{,}901$ control alleles) to $\mathrm{OR} = 1.65$ across 112 high-pathogenicity $\mathrm{AM} \ge 0.85$ sites ($98/144$; $\lbf_{M_2} = +3.19$), while \newgene{GRM7} exhibits sharp evolutionary constraint enrichment from $\mathrm{OR} = 1.03$ across 477 low-constraint sites ($\texttt{prob\_0} < 0.25$) to $\mathrm{OR} = 2.60$ ($\texttt{prob\_0} \in [0.50, 0.75)$) and $2.30$ ($\texttt{prob\_0} \ge 0.75$; combined $\texttt{prob\_0} \ge 0.50$: 33 case vs.\ 33 control alleles, $\mathrm{OR} = 2.45$), reinforced by 97 $\mathrm{AM} \ge 0.85$ sites ($\mathrm{OR} = 1.48$) and 23 pLoFs ($\mathrm{OR} = 1.99$).
+
+\subsubsection{Blind spot 3: intronic splice-site mask dilution and allele-frequency masking}
+In \newgene{NCOR1}, strictly exonic protein-altering pLoF variants ($n = 23$ \texttt{stop\_gained} and \texttt{frameshift} singletons) exhibit an extraordinary \textbf{19 case versus 4 control carrier excess} ($\mathrm{OR} = 11.56$, $\hat{\beta}_{\mathrm{LoF}} = +1.37$, $\lbf_{M_1} = +4.71$, raw $\mathrm{BF}_{M_1} \approx 51{,}300$; Fig.~\ref{fig:blindspots}d), whereas all missense bins remain strictly null ($\mathrm{OR} = 0.64$--$1.09$). On the BipEx v2 browser, however, \newgene{NCOR1} registers $32$ PTV case versus $69$ control carriers ($p_{\mathrm{PTV}} = 0.0280$, empirical $\mathrm{OR} = 1.13$) because non-exonic/intronic splice-acceptor sites---dominated by \texttt{chr17:16080065:C:G} ($6$ case / $29$ control) and \texttt{chr17:16186688:CTAG:C} ($4$ case / $26$ control)---injected 55 control carriers into the PTV sum, diluting an 11.6-fold truncating signal to near-null. A parallel masking mechanism explains ultra-rare \newgene{TMUB2}$^\dagger$: at $\mathrm{AF} \le 10^{-3}$, one higher-frequency control-skewed frameshift (\texttt{chr17:44189032:GC:G}, $30$ cases vs.\ $123$ controls, $\mathrm{AF} = 3.63\times 10^{-4}$) pulled the aggregate pLoF ratio to $\mathrm{OR} = 1.05$ ($\lbfj = +0.70$); restricting to $\mathrm{AF} \le 10^{-4}$ excludes that single allele and reveals 18 ultra-rare truncating sites with 31 case versus 19 control carriers ($\mathrm{OR} = 3.97$, $\lbf_{M_1} = +3.55$, $\lbfj = +2.58$; Fig.~\ref{fig:blindspots}d).
+
+\subsection{Biological novelty I: completion of the three-engine neuronal \texorpdfstring{$\mathrm{Ca}^{2+}$}{Ca2+} clearance triad}
+
+The strongest newly discovered locus, \newgene{ATP2A2} ($\lbfj = +3.92$), together with brain-specific \newgene{SLC8A2} ($\lbfj = +2.43$) and established BipEx v2 hit \gene{ATP2B2} ($\lbfj = +4.19$), directly resolves a three-decade biological hypothesis in psychiatric genetics: dysregulated neuronal intracellular $\mathrm{Ca}^{2+}$ clearance\citesup{14}. Following action-potential depolarization and synaptic $\mathrm{Ca}^{2+}$ influx (modulated by common GWAS loci such as \gene{CACNA1C}), mammalian neurons restore nanomolar resting cytosolic $[\mathrm{Ca}^{2+}]_i$ through exactly three non-mitochondrial molecular clearance engines: (i) the high-affinity plasma-membrane $\mathrm{Ca}^{2+}$-ATPase PMCA2 (\gene{ATP2B2}), (ii) the high-capacity brain-specific plasma-membrane $\mathrm{Na}^+/\mathrm{Ca}^{2+}$ exchanger NCX2 (\newgene{SLC8A2}), and (iii) the sarco/endoplasmic reticulum $\mathrm{Ca}^{2+}$-ATPase SERCA2 (\newgene{ATP2A2}), which actively sequesters cytosolic $\mathrm{Ca}^{2+}$ back into the ER lumen (Fig.~\ref{fig:biology}c).
+
+Whereas the BipEx v2 browser isolated only \gene{ATP2B2}, continuous Bayesian meta-regression uncovers both complementary clearance arms simultaneously. Crucially, \newgene{ATP2A2} provides a rare Mendelian-to-complex bridge: heterozygous loss-of-function and missense mutations in \newgene{ATP2A2} cause autosomal-dominant Darier disease (keratosis follicularis), which exhibits one of the strongest documented Mendelian co-segregations with severe bipolar disorder, corroborated in Swedish national registry cohorts demonstrating a 4.3-fold elevated risk of bipolar disorder among Darier disease patients and unaffected first-degree relatives\citesup{7,15}. Moreover, \newgene{ATP2A2} resides at a genome-wide significant PGC bipolar disorder common-variant locus\citesup{2,3}. Our BipEx v2 meta-regression now supplies decisive population-scale rare coding convergence ($\lbfj = +3.92$; $\mathrm{AM} \ge 0.85$ $\mathrm{OR} = 2.61$, pLoF $\mathrm{OR} = 3.64$), confirming that rare deleterious \newgene{ATP2A2} alleles elevate bipolar risk across general psychiatric cohorts. Complementarily, \newgene{SLC8A2} (NCX2) is selectively expressed in central neurons where it dominates rapid $\mathrm{Ca}^{2+}$ clearance from presynaptic boutons and dendritic spines following high-frequency firing; \gene{Slc8a2} knockout mice exhibit markedly delayed $\mathrm{Ca}^{2+}$ decay kinetics, shifted long-term potentiation/depression thresholds, and altered hippocampal behavioral plasticity\citesup{9}.
+
+\subsection{Biological novelty II: the obligate \texorpdfstring{\newgene{NCOR1}--\newgene{HDAC3}}{NCOR1-HDAC3} valproate complex and thyroid hormone axis}
+
+A second striking biological discovery is the simultaneous, 100\%-novel isolation of both obligate subunits of the \textbf{NCoR1--HDAC3 nuclear receptor corepressor complex}: \newgene{NCOR1} ($\lbfj = +3.54$, pure exonic pLoF $\lbf_{M_1} = +4.71$) and \newgene{HDAC3} ($\lbfj = +2.15$, AlphaMissense $\lbf_{M_2} = +1.66$ + baseline intercept $+1.25$). Neither gene crossed the BipEx v2 browser threshold, yet biochemically they form an inseparable enzymatic unit: unlike HDAC1 and HDAC2, HDAC3 is catalytically inactive as a monomer and strictly requires allosteric engagement with the deacetylase activation domain (DAD) of NCoR1 (or its paralog SMRT/\gene{NCOR2})---stabilized by an essential inositol tetraphosphate ($\mathrm{Ins}(1,4,5,6)\mathrm{P}_4$) molecule acting as intermolecular glue at the HDAC3--DAD interface\citesup{12}.
+
+This discovery connects rare bipolar exome genetics directly to first-line pharmacology and neuroendocrinology. First, \textbf{valproic acid (sodium valproate)}---alongside lithium, a cornerstone mood stabilizer for acute mania and maintenance prophylaxis---acts directly as a class I histone deacetylase inhibitor targeting HDAC3\citesup{11}. Identifying rare loss-of-function alleles in \newgene{NCOR1} ($\mathrm{OR} = 11.56$) alongside damaging missense variants in \newgene{HDAC3} ($\mathrm{AM} \ge 0.85$ $\mathrm{OR} = 3.28$) provides direct human germline genetic validation of the NCoR1--HDAC3 transcriptional repression complex in bipolar pathophysiology, acting alongside established histone H3K4 demethylase \gene{KDM5B} ($\lbfj = +6.55$) and methyl-CpG-binding MECP2 chromatin complexes (Fig.~\ref{fig:biology}a,c). Second, unliganded thyroid hormone receptors (TR$\alpha$/TR$\beta$) recruit the NCoR1--HDAC3 complex to actively repress target genes in the brain, whereas triiodothyronine ($T_3$) binding releases NCoR1--HDAC3 to induce transcription---including direct transcriptional upregulation of \newgene{ATP2A2} (SERCA2). Remarkably, \newgene{NCOR1}, \newgene{HDAC3}, and \newgene{ATP2A2} unite into a 100\%-new 29.4-fold enrichment in KEGG Thyroid Hormone Signaling ($q = 0.035$), mirroring the well-established clinical sensitivity of bipolar disorder to hypothalamic--pituitary--thyroid perturbation, rapid-cycling vulnerability in hypothyroidism, and therapeutic efficacy of adjunctive supraphysiologic levothyroxine ($T_4$) and $T_3$\citesup{16}.
+
+\subsection{Biological novelty III: familial psychosis, cortical E/I polarity, mRNA surveillance, and lithium signaling}
+
+The remaining newly uncovered genes expand rare coding bipolar biology across four mechanistically coherent neuronal axes (Fig.~\ref{fig:biology}c):
+
+\subsubsection{Large-scale exome confirmation of familial psychosis gene \texorpdfstring{\newgene{RBM12}}{RBM12}}
+Truncating mutations in \newgene{RBM12} (RNA-binding motif protein 12) were first discovered in Icelandic and Finnish pedigrees segregating highly penetrant psychosis, schizoaffective disorder, and psychotic bipolar disorder, where \newgene{RBM12} loss perturbs GPCR--cAMP signaling\citesup{8}. Our joint \texttt{AM+pLoF} model ($\lbf_{M_5} = +4.60$, $\lbfj = +3.45$) provides decisive population-scale confirmation across 232,536 exomes and reveals that pathogenic missense substitutions ($\mathrm{AM} \ge 0.85$: 85 cases vs.\ 144 controls, $\mathrm{OR} = 1.44$) act synergistically alongside truncating mutations (21 cases vs.\ 17 controls, $\mathrm{OR} = 3.01$).
+
+\subsubsection{Presynaptic excitation--inhibition polarity (\texorpdfstring{\newgene{GRM7} and \newgene{WNK2}}{GRM7 and WNK2})}
+Both empty-mask discoveries govern the cortical excitation--inhibition (E/I) balance recently prioritized by single-cell enrichment of bipolar GWAS\citesup{2}. \newgene{GRM7} ($\lbfj = +2.39$, $+2.52$ at $\mathrm{AF} \le 10^{-4}$) encodes presynaptic metabotropic glutamate receptor 7 (mGluR7), a high-threshold autoreceptor localized precisely at glutamatergic active zones that dampens excessive presynaptic glutamate release and modulates affective behavior and stress physiology\citesup{17}. \newgene{WNK2} ($\lbfj = +2.33$, $+2.51$ at $\mathrm{AF} \le 10^{-4}$; $\lbf_{M_2} = +3.19$) encodes the uniquely neuron-enriched member of the WNK serine/threonine kinase family, which phosphorylates SPAK/OSR1 to reciprocally inhibit KCC2 (\gene{SLC12A5}) and activate NKCC1 (\gene{SLC12A2}), thereby tuning intracellular chloride concentration $[\mathrm{Cl}^-]_i$ and setting the hyperpolarizing strength of cortical $\mathrm{GABA_A}$ inhibition\citesup{10}.
+
+\subsubsection{Post-transcriptional mRNA surveillance (\texorpdfstring{\newgene{UPF1}}{UPF1})}
+\newgene{UPF1} ($\lbfj = +2.02$, $+2.21$ at $\mathrm{AF} \le 10^{-4}$) encodes the master ATP-dependent RNA helicase executing nonsense-mediated mRNA decay (NMD). Under extreme purifying selection against complete loss of function ($\mathrm{pLI} = 1.0$; only 3 pLoFs observed across the entire cohort), \newgene{UPF1} exhibits a uniform baseline coding risk elevation ($\lbf_\alpha = +2.35$, $\hat{\alpha} = +0.38$) that parallels established translation-initiation helicase \gene{EIF4A2} ($\lbf_\alpha = +3.22$, $\lbfj = +3.18$), delineating a shared post-transcriptional mRNA surveillance and translational-control module in bipolar disorder alongside \newgene{RBM12}.
+
+\subsubsection{Ultra-rare lithium signaling (\texorpdfstring{\newgene{DGKB}$^\dagger$}{DGKB}) and ER homeostasis (\texorpdfstring{\newgene{TMUB2}$^\dagger$}{TMUB2})}
+At ultra-rare $\mathrm{AF} \le 10^{-4}$, \newgene{DGKB} ($\lbfj = +2.37$, BipEx v2 $p_{\min} = 2.56\times 10^{-3}$) encodes brain-enriched diacylglycerol kinase $\beta$, localized to cortical and striatal dendritic spines where it phosphorylates diacylglycerol (DAG) into phosphatidic acid, directly terminating phospholipase C / $\mathrm{IP}_3$ / DAG / protein kinase C (PKC) signaling. Strikingly, \gene{Dgkb} knockout mice display mania-like hyperactivity, reduced anxiety, and impaired dendritic spine maturation that are specifically reversed by \textbf{lithium}\citesup{13}, and \newgene{DGKB} sits within a replicated PGC bipolar GWAS locus\citesup{2,3}. Together with \gene{AKAP11} (GSK3$\beta$), \newgene{DGKB} directly connects rare bipolar coding risk to both classical intracellular targets of lithium: GSK3$\beta$ and the phosphoinositide--DAG--PKC cascade\citesup{18}. Alongside \newgene{DGKB}, ultra-rare \newgene{TMUB2} ($\lbfj = +2.58$, $\lbf_{M_1} = +3.55$; 31 case vs.\ 19 control pLoFs) nominates an ER-membrane ubiquitin-like protein involved in endoplasmic reticulum quality control for targeted replication.
+
+\subsection{Stratified exact-universe pathway convergence and directional specificity audit}
+
+Testing pathway over-representation strictly against the exact 18,034-symbol LD-pruned coding universe (with \gene{IGLL5} excluded) and corroborating every hit with variant-count-matched background resampling ($\mathrm{FE}_{\mathrm{vc}}$, controlling for gene length/power) confirmed that our newly discovered genes coalesce into 10 mechanistic pathways passing $\mathrm{FDR} < 0.05$ at $\lbfj \ge 2.0$ (Fig.~\ref{fig:biology}a,b and Table~\ref{tab:pathways}). Crucially, the top FDR-significant modules are driven overwhelmingly by our new discoveries: Reactome \emph{Loss of MECP2 Binding Ability to NCoR/SMRT Complex} reaches \textbf{450.8-fold enrichment} ($\mathrm{FE}_{\mathrm{vc}} = 200.5\times$, $p = 7.37\times 10^{-6}$, $q = 0.0131$; \newgene{NCOR1}, \newgene{HDAC3}, 100\% new); Reactome \emph{Reduction of Cytosolic $\mathrm{Ca}^{2+}$ Levels} reaches \textbf{250.5-fold} ($\mathrm{FE}_{\mathrm{vc}} = 124.2\times$, $p = 2.65\times 10^{-5}$, $q = 0.0157$; \newgene{ATP2A2}, \newgene{SLC8A2}, 100\% new); GO:BP \emph{Regulation of Cardiac/Excitable Conduction} reaches \textbf{169.1-fold} ($\mathrm{FE}_{\mathrm{vc}} = 84.5\times$, $p = 6.47\times 10^{-7}$, $q = 0.0034$; \gene{ATP2B2}, \newgene{ATP2A2}, \newgene{SLC8A2}); and GO:MF \emph{P-type Calcium Transporter Activity} intensifies monotonically from \textbf{322.0-fold} at $\lbfj \ge 2$ ($q = 0.0097$) to \textbf{515.3-fold} at $\lbfj \ge 3$ ($\mathrm{FE}_{\mathrm{vc}} = 240.3\times$, $p = 5.80\times 10^{-6}$, $q = 0.0055$; \gene{ATP2B2}, \newgene{ATP2A2}; Fig.~\ref{fig:biology}b). At the synaptic level, GO:CC \emph{Asymmetric Synapse} unites established \gene{SHANK1} with new \newgene{SLC8A2} and \newgene{GRM7} (27.3-fold, $p = 1.66\times 10^{-4}$), tightening to 42.0-fold (50.4-fold at $\mathrm{AF} \le 10^{-4}$) in GO:CC \emph{Postsynaptic Density} at $\lbfj \ge 4$ (\gene{SHANK1}, \gene{ATP2B2}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_pathway_and_biology_model.pdf}
+  \caption{\textbf{Exact-universe stratified pathway convergence and integrated neurobiological and pharmacological model of bipolar disorder.}
+  \textbf{a}, Mechanistic pathway over-representation strictly against the exact 18,034-gene LD-pruned coding universe (filled circles) paired with variant-count-matched fold enrichment ($\mathrm{FE}_{\mathrm{vc}}$, open circles) for positive germline risk hits ($\lbfj \ge 2$ and $\ge 3$, $\mathrm{AF} \le 10^{-3}$). Ten mechanistic pathways pass $\mathrm{FDR} < 0.05$ (*), led by P-type $\mathrm{Ca}^{2+}$ transporters (515$\times$), the 100\%-new NCoR1--HDAC3 complex (451$\times$), cytosolic $\mathrm{Ca}^{2+}$ reduction (250$\times$), excitable conduction (169$\times$), and 100\%-new thyroid hormone signaling (29$\times$).
+  \textbf{b}, Enrichment tightening across discovery stringency strata ($\lbfj \ge 2, 3, 4$), showing sharp concentration of P-type $\mathrm{Ca}^{2+}$ pumps ($322\times \to 515\times$) and postsynaptic density ($27\times \to 42\times$).
+  \textbf{c}, Unified cellular and therapeutic model integrating all eight newly discovered primary risk genes (*), ultra-rare sensitivity loci ($\dagger$), and established BipEx v2 hits across four functional modules: (1) presynaptic excitation--inhibition polarity (\newgene{GRM7}, \newgene{WNK2}, \gene{SHANK1}), (2) the three-engine neuronal $\mathrm{Ca}^{2+}$ clearance triad (\gene{ATP2B2}, \newgene{SLC8A2}, \newgene{ATP2A2}), (3) lithium signaling (\newgene{DGKB}$^\dagger$, \gene{AKAP11}) and post-transcriptional mRNA surveillance (\newgene{RBM12}, \newgene{UPF1}, \gene{EIF4A2}), and (4) the nuclear \newgene{NCOR1}--\newgene{HDAC3} valproate and thyroid-hormone corepressor complex bridged to phosphoinositide signaling via obligate $\mathrm{Ins}(1,4,5,6)\mathrm{P}_4$ intermolecular glue\citesup{12}.}
+  \label{fig:biology}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Exact-universe ($M = 18{,}034$ unique symbols) and variant-count-matched ($\mathrm{FE}_{\mathrm{vc}}$) pathway convergence across $\lbfj \ge 2, 3, 4$.}}
+\label{tab:pathways}
+\scriptsize\sffamily
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{llccccY}
+\toprule
+\textbf{Stratum} & \textbf{Database \& pathway} & $k/K$ & \textbf{Exact FE} & $\mathrm{FE}_{\mathrm{vc}}$ & \textbf{$p$ / FDR $q$} & \textbf{Overlapping genes (blue = new beyond BipEx v2)} \\
+\midrule
+$\lbfj \ge 2$ ($n=16$) & Reactome: Loss of MECP2 binding to NCoR/SMRT & $2/5$ & \textbf{450.8$\times$} & 200.5$\times$ & $7.4\times 10^{-6}$ / \textbf{0.013} & \newgene{NCOR1} ($+3.54$), \newgene{HDAC3} ($+2.15$) — \emph{100\% new} \\
+$\lbfj \ge 2$ ($n=16$) & GO:MF: P-type calcium transporter activity & $2/7$ & \textbf{322.0$\times$} & 128.7$\times$ & $1.6\times 10^{-5}$ / \textbf{0.0097} & \gene{ATP2B2} ($+4.19$), \newgene{ATP2A2} ($+3.92$) \\
+$\lbfj \ge 2$ ($n=16$) & Reactome: Reduction of cytosolic $\mathrm{Ca}^{2+}$ levels & $2/9$ & \textbf{250.5$\times$} & 124.2$\times$ & $2.7\times 10^{-5}$ / \textbf{0.016} & \newgene{ATP2A2} ($+3.92$), \newgene{SLC8A2} ($+2.43$) — \emph{100\% new} \\
+$\lbfj \ge 2$ ($n=16$) & GO:BP: Regulation of cardiac/excitable conduction & $3/20$ & \textbf{169.1$\times$} & 84.5$\times$ & $6.5\times 10^{-7}$ / \textbf{0.0034} & \gene{ATP2B2} ($+4.19$), \newgene{ATP2A2} ($+3.92$), \newgene{SLC8A2} ($+2.43$) \\
+$\lbfj \ge 2$ ($n=16$) & GO:MF: $\mathrm{Ca}^{2+}$ transmembrane transporter activity & $3/65$ & \textbf{52.0$\times$} & 23.9$\times$ & $2.4\times 10^{-5}$ / \textbf{0.0097} & \gene{ATP2B2}, \newgene{ATP2A2}, \newgene{SLC8A2} \\
+$\lbfj \ge 2$ ($n=16$) & KEGG: Thyroid hormone signaling pathway & $3/115$ & \textbf{29.4$\times$} & 20.7$\times$ & $1.3\times 10^{-4}$ / \textbf{0.035} & \newgene{ATP2A2}, \newgene{NCOR1}, \newgene{HDAC3} — \emph{100\% new} \\
+$\lbfj \ge 2$ ($n=16$) & GO:CC: Asymmetric synapse & $3/124$ & 27.3$\times$ & 20.2$\times$ & $1.7\times 10^{-4}$ / 0.057 & \gene{SHANK1} ($+4.32$), \newgene{SLC8A2} ($+2.43$), \newgene{GRM7} ($+2.39$) \\
+\midrule
+$\lbfj \ge 3$ ($n=10$) & GO:MF: P-type calcium transporter activity & $2/7$ & \textbf{515.3$\times$} & 240.3$\times$ & $5.8\times 10^{-6}$ / \textbf{0.0055} & \gene{ATP2B2} ($+4.19$), \newgene{ATP2A2} ($+3.92$) \\
+$\lbfj \ge 3$ ($n=10$) & WikiPathways: Rett syndrome causing genes & $2/41$ & 88.0$\times$ & 43.4$\times$ & $2.2\times 10^{-4}$ / 0.176 & \gene{KDM5B} ($+6.55$), \newgene{NCOR1} ($+3.54$) \\
+$\lbfj \ge 3$ ($n=10$) & DisGeNET: Nonorganic psychosis & $2/193$ & 18.7$\times$ & 17.0$\times$ & $4.9\times 10^{-3}$ / 1.0 & \gene{SHANK1} ($+4.32$), \newgene{RBM12} ($+3.45$) \\
+\midrule
+$\lbfj \ge 4$ ($n=6$) & GO:CC: Postsynaptic density & $2/143$ & 42.0$\times$ & 25.6$\times$ & $9.2\times 10^{-4}$ / 0.410 & \gene{SHANK1} ($+4.32$), \gene{ATP2B2} ($+4.19$) ($50.4\times$ at $10^{-4}$) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Finally, transparent directional auditing underscores the specificity of our framework. All five negative-direction ($\hat{\alpha}_g$ or primary $\hat{\beta}_k < 0$, control-enriched) loci crossing $\lbfj \ge 2.0$ at $\mathrm{AF} \le 10^{-3}$---\gene{TLR1} ($+3.10$, chr4p14 European positive-selection locus), \gene{IRAK2} ($+2.69$), \gene{TRIM6-TRIM34} ($+2.19$, driven by a single $0$-case/$52$-control frameshift), \gene{TRIM38} ($+2.13$, extended MHC region), and \gene{NHP2} ($+2.03$, two $3/130$ and $33/103$ control missense sites)---collapsed sharply below $\lbfj = 2.0$ at $\mathrm{AF} \le 10^{-4}$ ($+0.96, +0.89, -0.25, +1.87$, and $+1.05$, respectively; Fig.~\ref{fig:scan}c), confirming that signed MAP directionality paired with $\mathrm{AF} \le 10^{-4}$ sensitivity immediately distinguishes subtle population-stratification or multi-carrier control artifacts from bona fide germline bipolar risk.
+
+% =========================================================================
+% DISCUSSION
+% =========================================================================
+\section{Discussion}
+
+By replacing rigid binary exome masks with an exact, pseudocount-free Bayesian Beta-Binomial meta-regression model, we uncover a substantial reservoir of rare coding bipolar disorder biology embedded within BipEx v2 summary statistics. Methodologically, our direct comparison against the BipEx v2 browser demonstrates why continuous multi-axis meta-regression is uniquely suited to the next stage of psychiatric exome discovery: whereas the first wave of discrete burden scans predominantly captured high-penetrance protein-truncating genes (75\% of established BipEx v2 hits recovered here are pLoF-led), dosage-sensitive neuronal genes---including ion pumps, kinases, neurotransmitter receptors, and chromatin enzymes---harbor far more rare pathogenic missense substitutions than truncating alleles. Indeed, 62.5\% of our eight newly discovered primary bipolar genes are propelled by AlphaMissense slopes and 87.5\% by functional severity slopes overall, showing that continuous pathogenicity modeling systematically unlocks the missense-dominated architecture of neuropsychiatric disease while maintaining strict length-invariant calibration across all 291 giant coding genes.
+
+The most compelling feature of these newly uncovered genes is their convergence onto a unified neurobiological and pharmacological architecture of bipolar disorder (Fig.~\ref{fig:biology}c). Remarkably, the rare coding discoveries nominate direct molecular targets for all three major pharmacological interventions used clinically in bipolar disorder: \textbf{lithium}, \textbf{valproate}, and \textbf{thyroid hormone}. First, whereas \gene{AKAP11} previously linked rare bipolar exome risk to lithium's GSK3$\beta$ arm\citesup{4}, ultra-rare \newgene{DGKB} now hits lithium's canonical phosphoinositide--DAG--PKC arm, mirroring lithium-reversible mania-like phenotypes in \gene{Dgkb}-null mice\citesup{13,18}. Second, uncovering \emph{both} \newgene{NCOR1} and \newgene{HDAC3} delivers direct germline genetic convergence onto valproate's principal class I HDAC epigenetic target\citesup{11}. Even more intriguingly, structural crystallography established that HDAC3 catalytic activity strictly requires \textbf{inositol tetraphosphate ($\mathrm{Ins}(1,4,5,6)\mathrm{P}_4$)} bound as an obligate molecular glue between HDAC3 and the NCoR/SMRT DAD domain\citesup{12}. Because both lithium and valproate deplete intracellular inositol pools\citesup{18,19}, the co-discovery of \newgene{DGKB} ($\mathrm{IP}_3$/DAG metabolism) and \newgene{NCOR1}--\newgene{HDAC3} ($\mathrm{InsP}_4$-gated chromatin deacetylation) suggests a concrete biochemical bridge uniting the two mainstay mood stabilizers in bipolar disorder.
+
+Third, the simultaneous rescue of \newgene{ATP2A2} (SERCA2) and \newgene{SLC8A2} (NCX2) alongside \gene{ATP2B2} (PMCA2) completes all three molecular engines responsible for clearing cytosolic $\mathrm{Ca}^{2+}$ from excited neurons. Elevated basal and stimulated intracellular $\mathrm{Ca}^{2+}$ is one of the most replicated cellular endophenotypes in bipolar patient-derived cells and induced pluripotent stem cell (iPSC) neurons, where lithium normalizes neuronal hyperexcitability\citesup{14,20}. Our finding that rare deleterious variants in \newgene{ATP2A2} drive bipolar risk across the general exome cohort---bridging autosomal-dominant Darier disease\citesup{7,15}, PGC common-variant GWAS\citesup{2,3}, and thyroid-hormone transcriptional regulation together with \newgene{NCOR1}--\newgene{HDAC3}---positions intracellular $\mathrm{Ca}^{2+}$ clearance and TR--NCoR1--HDAC3 signaling as central, therapeutically actionable nodes in mood instability. Simultaneously, rescuing \newgene{WNK2} (cortical KCC2/NKCC1 $\mathrm{Cl}^-$ homeostasis and $\mathrm{GABA_A}$ inhibition polarity\citesup{10}) and \newgene{GRM7} (presynaptic glutamatergic autoreception\citesup{17}) provides rare-variant mechanistic counterparts to the cortical GABAergic and excitatory synapse cell types prioritized by common-variant GWAS\citesup{2}, while \newgene{RBM12}\citesup{8} and \newgene{UPF1} reinforce post-transcriptional RNA surveillance alongside \gene{EIF4A2}.
+
+Several limitations warrant careful consideration. First, our scan analyzes public BipEx v2 meta-analysis variant counts (\texttt{group = meta}) without individual-level genotypes, ancestry principal components, or clinical subphenotypes (bipolar I versus bipolar II, psychotic features, lithium responsiveness, or age at onset). Although discrete $(\mathrm{AN}_1, \mathrm{AN}_0)$ exposure-stratum calibration, within-gene LD pruning, cohort overdispersion $\hat{\phi}_c$, and signed $\mathrm{AF} \le 10^{-4}$ stability cleanly separate subtle control-enriched stratification signals (such as \gene{TLR1} and \gene{TRIM38}) from positive germline risk, future individual-level analyses integrating subphenotype stratification and diverse ancestries will be essential to estimate clinical penetrance and evaluate whether \newgene{NCOR1}/\newgene{HDAC3} or \newgene{DGKB} carriers show differential clinical response to valproate or lithium. Second, modeling cohort-wide multi-carrier overdispersion ($\hat{\phi}_c = 18.72$) deliberately prioritizes genome-wide specificity and can attenuate loci whose BipEx v2 burden concentrates in very few recurrent variants or narrow structural subdomains (as observed for \gene{CUL1}, \gene{TERF2}, and \gene{EIF4E2}). Third, functional validation in human cortical iPSC-derived neurons---specifically measuring $\mathrm{Ca}^{2+}$ decay transients under \newgene{ATP2A2}/\newgene{SLC8A2} missense perturbation, $\mathrm{GABA_A}$ reversal potentials under \newgene{WNK2} perturbation, and chromatin accessibility under \newgene{NCOR1}--\newgene{HDAC3} disruption---will be crucial to translate these genetic discoveries into biomarker-guided therapeutic strategies.
+
+In summary, pseudocount-free Bayesian Beta-Binomial meta-regression complements and extends discrete exome burden testing by integrating continuous pathogenicity, evolutionary constraint, and protein-truncating signals within a rigorously calibrated likelihood. Applied to BipEx v2, it recovers the core established rare-variant architecture while uncovering eight new primary bipolar disorder risk genes plus ultra-rare \newgene{DGKB} and \newgene{TMUB2}, uniting intracellular $\mathrm{Ca}^{2+}$ clearance, cortical excitation--inhibition polarity, mRNA surveillance, thyroid hormone signaling, and the direct epigenetic and phosphoinositide targets of valproate and lithium into a cohesive molecular framework for bipolar disorder.
+
+% =========================================================================
+% METHODS
+% =========================================================================
+\section{Methods}
+
+\subsection{BipEx v2 data curation and strictly protein-altering coding universe}
+Public single-variant meta-analysis summary statistics from BipEx v2 (\texttt{BipEx\_v2\_variant\_results.tsv.bgz}, \texttt{group = meta}; 64,435 bipolar disorder cases and 168,101 controls; 32,128,470 autosomal rows across chromosomes 1--22) and official gene-level burden results (\url{https://bipex.broadinstitute.org/results}) were downloaded from the BipEx public repository. Variants were mapped to GENCODE v44 protein-coding transcripts via Ensembl \texttt{gene\_id} and restricted strictly to germline protein-altering coding consequences: \texttt{stop\_gained}, \texttt{frameshift\_variant}, \texttt{splice\_donor\_variant}, \texttt{splice\_acceptor\_variant} (grouped as \texttt{pLoF}), \texttt{missense\_variant}, \texttt{inframe\_deletion}, \texttt{inframe\_insertion}, \texttt{start\_lost}, and \texttt{stop\_lost}. Synonymous and non-coding \texttt{splice\_region} variants were 100\% excluded prior to calibration. Retaining sites with valid allele counts and haplotype denominators ($\mathrm{AC}_{\mathrm{case}} + \mathrm{AC}_{\mathrm{ctrl}} \ge 1$, $\mathrm{AN}_{\mathrm{case}}, \mathrm{AN}_{\mathrm{ctrl}} \ge 1$) at pooled allele frequency $\mathrm{AF}_{\mathrm{pooled}} = (\mathrm{AC}_{\mathrm{case}} + \mathrm{AC}_{\mathrm{ctrl}})/(\mathrm{AN}_{\mathrm{case}} + \mathrm{AN}_{\mathrm{ctrl}}) \le 10^{-3}$ yielded 6,729,007 coding variants across 18,351 protein-coding genes. A parallel ultra-rare sensitivity universe at $\mathrm{AF}_{\mathrm{pooled}} \le 10^{-4}$ retained 6,371,140 pre-pruning sites. Variants were annotated with AlphaMissense pathogenicity scores\citesup{5} (using native BipEx \texttt{alpha\_missense} backfilled from \texttt{AlphaMissense\_hg38.tsv.gz}) and Regeneron Million Exome (RGC-ME) HMM regional evolutionary constraint probabilities (\texttt{prob\_0})\citesup{6}.
+
+\subsection{Ephemeral within-gene LD pruning (\texorpdfstring{$|r| \le 0.05$}{|r| <= 0.05}) and \texorpdfstring{\gene{IGLL5}}{IGLL5} audit}
+To eliminate variance inflation from correlated rare coding alleles on shared haplotypes ($2\sum_{i<j}\mathrm{Cov}(S_i, S_j)$), we streamed unphased UK Biobank exome within-gene genotype correlation matrices across chromosomes 1--22 ephemerally (deleting each chromosome archive immediately upon edge extraction; 0 B LD retained locally). Within each gene, coding variants were ranked in descending order of total minor allele count $m_i = y_i + c_i$ (tie-broken lexicographically by variant ID), and each retained anchor greedily pruned all remaining coding variants in the same gene with $|r_{ij}| > 0.05$. Pruning removed 71,178 of 6,728,799 variants (1.06\%) at $\mathrm{AF} \le 10^{-3}$ and 67,126 of 6,371,140 (1.05\%) at $\mathrm{AF} \le 10^{-4}$, leaving 6,657,621 and 6,304,014 independent coding variants across 18,035 and 18,014 autosomal genes ($n_g \ge 25$), respectively. Because \gene{IGLL5} (chr22q11.22) shares $>99\%$ sequence identity with \gene{IGLL1} and undergoes activation-induced cytidine deaminase (AID) somatic hypermutation in blood-derived B cells, \gene{IGLL5} was excluded prior to exome-wide discovery and audited independently under identical calibration ($\lbfj = -0.15$ at $\mathrm{AF} \le 10^{-3}$; $+0.04$ at $\mathrm{AF} \le 10^{-4}$).
+
+\subsection{Pseudocount-free Bayesian Beta-Binomial meta-regression}
+For gene $g$ containing $n_g \ge 25$ LD-pruned coding variants, each variant $i \in \{1,\dots,n_g\}$ is assigned three non-negative functional moderators:
+\begin{align*}
+  x_{\mathrm{pLoF},i} &= \mathbb{I}(\mathrm{pLoF}_i), \\
+  x_{\mathrm{AM},i} &= -\ln(1 - \tilde{p}_{\mathrm{AM},i}), \quad
+  x_{\mathrm{con},i} = -\ln(1 - \tilde{p}_{\mathrm{con},i}),
+\end{align*}
+where $\tilde{p}_{\mathrm{AM},i}$ and $\tilde{p}_{\mathrm{con},i}$ are clipped to $[0.01, 0.99]$ (missing values imputed to the cohort mean), mapping benign substitutions near $0$ and severe pathogenicity/constraint smoothly up to $-\ln(0.01) = 4.61$. All coding classes share one linear log-odds risk model:
+\begin{equation*}
+  \theta_i = \alpha_g + \beta_{\mathrm{LoF}}\,x_{\mathrm{pLoF},i} + \beta_{\mathrm{AM}}\,x_{\mathrm{AM},i} + \beta_{\mathrm{con}}\,x_{\mathrm{con},i} = \alpha_g + \mathbf{x}_i^\top \bm{\beta}_g.
+\end{equation*}
+Conditional on total minor allele count $m_i = y_i + c_i \ge 1$ ($y_i = \mathrm{AC}_{\mathrm{case},i}$, $c_i = \mathrm{AC}_{\mathrm{ctrl},i}$), case allele counts follow the exact pseudocount-free Beta-Binomial likelihood:
+\begin{equation*}
+  y_i \mid m_i \sim \mathrm{BetaBinomial}(m_i, \mu_i, \phi_g), \quad
+  \mu_i = \mathrm{logit}^{-1}(\eta_{0,s(i)} + \theta_i),
+\end{equation*}
+where $\eta_{0,s(i)} = \ln(\mathrm{AN}_{1,i}/\mathrm{AN}_{0,i}) + d_0 + d_{\mathrm{strat}(i)}$ encodes baseline case-control haplotype exposure. Crucially, whenever $m_i = 1$, $\mathrm{BetaBinomial}(1, \mu_i, \phi_g) \equiv \mathrm{Bernoulli}(\mu_i)$ identically for all $\phi_g > 0$, removing all pseudocount bias on rare singletons.
+
+\subsubsection{Multi-cohort exposure calibration and overdispersion}
+To neutralize differential exome capture and missingness across contributing cohorts, variants were grouped into discrete coverage strata $s(i) = (\mathrm{round}(10\ln\mathrm{AN}_{1,i}),\, \mathrm{round}(10\ln\mathrm{AN}_{0,i}))$ (646 strata at $\mathrm{AF} \le 10^{-3}$; 472 at $\mathrm{AF} \le 10^{-4}$). After fitting a global shift $d_0$ via Newton--Raphson, stratum offsets $d_{\mathrm{strat}}$ were estimated via four empirical-Bayes ridge Newton updates under $d_{\mathrm{strat}} \sim \mathcal{N}(0, \kappa^{-1})$ with $\kappa = 25$. Next, cohort concentration $\phi_c$ (intra-variant correlation $\rho_c = (\phi_c + 1)^{-1}$) was estimated by bounded marginal Beta-Binomial maximum likelihood across up to 150,000 uniformly subsampled multi-carrier ($m_i \ge 2$) sites ($\hat{\phi}_c = 18.72$ at $\mathrm{AF} \le 10^{-3}$; $17.30$ at $\mathrm{AF} \le 10^{-4}$), followed by one-step bulk score centering across the central 99\% of gene-level score $Z$ statistics so $\sum_i (y_i - m_i\mu_{0,i}) = 0$. Finally, an empirical-Bayes null intercept variance $\hat{\tau}_0^2$ was estimated via marginal likelihood across the central 99\% of genes ($\hat{\tau}_0 = 0.025$), and an adaptive gene-level overdispersion safeguard lowered $\phi_g < \phi_c$ whenever a gene's multi-carrier Pearson $\chi^2$ exceeded $1.5\times$ its cohort expectation.
+
+\subsubsection{Exact Laplace marginal likelihoods and four-axis attribution}
+Let $\mathcal{M}_{00}: \alpha_g \sim \mathcal{N}(0, \tau_0^2),\; \bm{\beta}_g = \mathbf{0}$ denote the calibrated background null. For any candidate parameter block $\bm{\vartheta}$ with Gaussian prior $\bm{\vartheta} \sim \mathcal{N}(\mathbf{0}, \bm{\Sigma}_0)$, damped Newton--Raphson optimization finds the MAP estimate $\hat{\bm{\vartheta}}$ using exact digamma/trigamma first and second derivatives of the Beta-Binomial log-likelihood $\mathcal{L}_g(\bm{\vartheta})$, yielding the exact Laplace log-marginal likelihood\citesup{21}:
+\begin{align*}
+  \ln p(\mathbf{D}_g \mid m, \sigma) &= \mathcal{L}_g(\hat{\bm{\vartheta}}) - \tfrac{1}{2}\hat{\bm{\vartheta}}^\top \bm{\Sigma}_0^{-1}\hat{\bm{\vartheta}} \\
+  &\quad - \tfrac{1}{2}\ln\det\!\left(\mathbf{I} + \bm{\Sigma}_0^{1/2}\mathbf{H}_{\mathrm{lik}}\bm{\Sigma}_0^{1/2}\right).
+\end{align*}
+The baseline-intercept alternative averages over prior scales $\sigma \in \{0.25, 0.50, 1.00\}$ with $\mathrm{SD}(\alpha_g) = \sqrt{\tau_0^2 + \sigma^2}$, producing $\lbf_\alpha$. For slope testing, moderators $\mathbf{X}_g$ are Fisher-information-centered within each gene using null weights $w_{0,i}$, and all seven non-empty moderator subsets---$M_1$ (pLoF), $M_2$ (AM), $M_3$ (Constraint), $M_4$ (LoF+Con), $M_5$ (AM+LoF), $M_6$ (AM+Con), and $M_7$ (All 3)---are evaluated over $\sigma \in \{0.25, 0.50, 1.00\}$ with nuisance intercept prior $\mathrm{SD}(\alpha_g) = \sqrt{\tau_0^2 + 0.50^2}$. Equal-prior Bayesian model averaging yields $\mathrm{BF}_{\beta\text{-only}}$ across $M_1$--$M_7$ relative to the nuisance-intercept null $\mathcal{M}_{10}(\sigma = 0.50)$ and the omnibus Bayes factor\citesup{21,22}:
+\begin{equation*}
+  \mathrm{BF}_{\mathrm{joint}} = \tfrac{1}{3}\,\mathrm{BF}_{\mathrm{intercept}} + \tfrac{1}{3}\,\mathrm{BF}_{\beta\text{-only}} + \tfrac{1}{3}\,\mathrm{BF}_{\mathrm{full}},
+\end{equation*}
+reported strictly on the base-10 logarithmic scale as $\lbfj$. Genes with $\lbfj \ge 2.0$ (raw $\mathrm{BF}_{\mathrm{joint}} \ge 100$) are decomposed into their four atomic single-axis scores $\mathbf{b}_g = (\lbf_\alpha, \lbf_{M_1}, \lbf_{M_2}, \lbf_{M_3})$: the primary driver is $\arg\max_k b_{g,k}$, co-drivers are additional axes with $b_{g,k} \ge 1.0$ or lifting $M_4$--$M_7$ by $\ge +0.50$ above the best single slope, and germline risk directionality is assigned by the sign of the primary MAP parameter ($\hat{\alpha}_g$ or $\hat{\beta}_k > 0$ for positive risk versus $< 0$ for control-enriched loci).
+
+\subsection{BipEx v2 cross-reference and exact-universe pathway enrichment}
+Every LD-pruned gene was cross-referenced against the official BipEx v2 gene-burden results table (\texttt{BipEx\_v2\_gene\_results.tsv.bgz}; \url{https://bipex.broadinstitute.org/results}), defining $p_{\min} = \min(p_{\mathrm{PTV}}, p_{\mathrm{mis}}, p_{\mathrm{PTV+mis}})$ and calling a discovery new beyond BipEx v2 whenever $p_{\min} \ge 2.5\times 10^{-6}$ alongside positive germline risk directionality. Pathway over-representation testing was performed strictly against the exact 18,034 unique HGNC symbols in the LD-pruned BipEx v2 coding universe (excluding \gene{IGLL5}) across Gene Ontology (BP, MF, CC), Reactome, KEGG, WikiPathways, HPO, and DisGeNET via one-sided hypergeometric tests with Benjamini--Hochberg FDR control within each database across discovery strata $\lbfj \ge 2, 3, 4$. To verify that enrichments are not confounded by gene coding length or variant count, we additionally computed variant-count-matched fold enrichments ($\mathrm{FE}_{\mathrm{vc}}$) using empirical power-weighted resampling stratified across $n_g$ deciles.
+
+\subsection{Use of AI agents and the Neon model}
+Computational implementation, statistical auditing, visualization, and manuscript preparation for this study were accelerated through an interactive human-in-the-loop workflow employing autonomous AI research and coding agents powered by the \textbf{Neon} language model (within the Antigravity agentic environment) under the direct scientific conception, methodological specification, and oversight of the author (M.A.R.). Specifically, the Neon-powered AI agents were directed to: (i) implement and execute the Python pipelines for GENCODE v44 coding variant curation, ephemeral within-gene LD pruning ($|r| \le 0.05$), discrete $(\mathrm{AN}_1, \mathrm{AN}_0)$ exposure-stratum calibration, Beta-Binomial Laplace marginal likelihood inference across $M_1$--$M_7 \times \{0.25, 0.50, 1.00\}$, four-axis atomic $\lbf$ attribution, and exact-universe / variant-count-matched pathway enrichment; (ii) perform automated variant-level carrier audits diagnosing threshold truncation, empty missense masks, and intronic splice-site dilution relative to BipEx v2; (iii) generate all vector publication figures directly from verified BipEx v2 summary-statistic outputs alongside the accompanying interactive web portal and animated explainer; and (iv) assist with literature cross-checking, LaTeX typesetting, and iterative editorial revision. Every analytical decision, statistical model specification, quality-control exclusion, quantitative table, biological interpretation, and manuscript claim was reviewed, verified, and directed by the author, who assumes full scientific responsibility for the integrity and accuracy of the reported results.
+
+\subsection{Data and code availability}
+{\raggedright\sloppy
+Public BipEx v2 single-variant summary statistics are available at \url{https://storage.googleapis.com/exome-results-browsers-public/downloads/2026-08-07/BipEx/BipEx_v2_variant_results.tsv.bgz}, and official BipEx v2 gene-burden results are accessible at \url{https://bipex.broadinstitute.org/results}. All analysis pipelines, LD-pruning code, exact four-axis discovery tables, LaTeX source files, and an interactive exploration portal are openly available at \url{https://github.com/marivascruz/bipex-bayesian-metaregression} and \url{https://marivascruz.github.io/bipex-bayesian-metaregression/}.\par}
+
+% =========================================================================
+% REFERENCES
+% =========================================================================
+\section{References}
+\begin{enumerate}[label={\arabic*.},leftmargin=1.5em,itemsep=1.1pt,topsep=1pt,parsep=0pt]
+\scriptsize
+\item Merikangas, K. R. \emph{et al.} Prevalence and correlates of bipolar spectrum disorder in the World Mental Health Survey Initiative. \emph{Arch. Gen. Psychiatry} \textbf{68}, 241--251 (2011).
+\item O'Connell, K. S. \emph{et al.} Genomics yields biological and phenotypic insights into bipolar disorder. \emph{Nature} \textbf{639}, 968--975 (2025).
+\item Mullins, N. \emph{et al.} Genome-wide association study of more than 40,000 bipolar disorder cases provides new insights into the underlying biology. \emph{Nat. Genet.} \textbf{53}, 817--829 (2021).
+\item Palmer, D. S. \emph{et al.} Exome sequencing in bipolar disorder identifies \emph{AKAP11} as a risk gene shared with schizophrenia. \emph{Nat. Genet.} \textbf{54}, 541--547 (2022).
+\item Cheng, J. \emph{et al.} Accurate proteome-wide missense variant effect prediction with AlphaMissense. \emph{Science} \textbf{381}, eadg7492 (2023).
+\item Sun, K. Y. \emph{et al.} A deep catalogue of protein-coding variation in 983,578 individuals. \emph{Nature} \textbf{631}, 583--592 (2024).
+\item Cederl\"of, M. \emph{et al.} The association between Darier disease, bipolar disorder, and schizophrenia revisited: a population-based family study. \emph{Bipolar Disord.} \textbf{17}, 340--344 (2015).
+\item Steinberg, S. \emph{et al.} Truncating mutations in \emph{RBM12} are associated with psychosis. \emph{Nat. Genet.} \textbf{49}, 1251--1254 (2017).
+\item Jeon, D. \emph{et al.} Enhanced learning and memory in mice lacking $\mathrm{Na}^+/\mathrm{Ca}^{2+}$ exchanger 2. \emph{Neuron} \textbf{38}, 965--976 (2003).
+\item Rinehart, J. \emph{et al.} WNK2 kinase is a novel regulator of essential neuronal cation-chloride cotransporters. \emph{J. Biol. Chem.} \textbf{286}, 30171--30180 (2011).
+\item Phiel, C. J. \emph{et al.} Histone deacetylase is a direct target of valproic acid, a potent anticonvulsant, mood stabilizer, and teratogen. \emph{J. Biol. Chem.} \textbf{276}, 36734--36741 (2001).
+\item Watson, P. J., Fairall, L., Santos, G. M. \& Schwabe, J. W. R. Structure of HDAC3 bound to co-repressor and inositol tetraphosphate. \emph{Nature} \textbf{481}, 335--340 (2012).
+\item Kakefuda, K. \emph{et al.} Diacylglycerol kinase $\beta$ knockout mice exhibit lithium-sensitive behavioral abnormalities. \emph{PLoS ONE} \textbf{5}, e13447 (2010).
+\item Harrison, P. J., Hall, N., Mould, A., Al-Juffali, N. \& Tunbridge, E. M. Cellular calcium in bipolar disorder: systematic review and meta-analysis. \emph{Mol. Psychiatry} \textbf{26}, 4106--4116 (2021).
+\item Craddock, N., Owen, M., Burge, S., Kurian, B., Thomas, P. \& McGuffin, P. Familial cosegregation of major affective disorder and Darier's disease (keratosis follicularis). \emph{Br. J. Psychiatry} \textbf{164}, 355--358 (1994).
+\item Bauer, M., Goetz, T., Glenn, T. \& Whybrow, P. C. The thyroid--brain interaction in thyroid disorders and mood disorders. \emph{J. Neuroendocrinol.} \textbf{20}, 1101--1114 (2008).
+\item Mitsukawa, K. \emph{et al.} A selective metabotropic glutamate receptor 7 agonist: activation of receptor signaling via an allosteric site modulates stress parameters \emph{in vivo}. \emph{Proc. Natl. Acad. Sci. USA} \textbf{102}, 18712--18717 (2005).
+\item Berridge, M. J. Calcium signalling and psychiatric disease: bipolar disorder and schizophrenia. \emph{Cell Tissue Res.} \textbf{357}, 477--492 (2014).
+\item Shaltiel, G. \emph{et al.} Valproate decreases inositol biosynthesis. \emph{Biol. Psychiatry} \textbf{56}, 868--874 (2004).
+\item Mertens, J. \emph{et al.} Differential responses to lithium in hyperexcitable neurons from patients with bipolar disorder. \emph{Nature} \textbf{527}, 95--99 (2015).
+\item Kass, R. E. \& Raftery, A. E. Bayes factors. \emph{J. Am. Stat. Assoc.} \textbf{90}, 773--795 (1995).
+\item Stephens, M. \& Balding, D. J. Bayesian statistical methods for genetic association studies. \emph{Nat. Rev. Genet.} \textbf{10}, 681--690 (2009).
+\end{enumerate}
+
+\end{document}
