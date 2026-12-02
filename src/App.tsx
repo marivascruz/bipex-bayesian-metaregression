@@ -149,6 +149,10 @@ export default function App() {
                 <Brain className="h-3.5 w-3.5" />
                 BipEx v2 · 64,435 Cases vs. 168,101 Controls
               </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-purple-500/15 px-3 py-1 font-mono text-xs font-semibold text-purple-200">
+                <Sparkles className="h-3.5 w-3.5" />
+                AI Agent + Neon Model · bioRxiv (BIORXIV/2026/770872)
+              </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-semibold text-emerald-300">
                 6.66M LD-Pruned Coding Sites · 646 AN Strata · IGLL5 Audited
               </span>
@@ -159,11 +163,13 @@ export default function App() {
             </h1>
 
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Applying our pseudocount-free Bayesian Beta-Binomial framework to BipEx v2 collapses{' '}
-              <strong className="text-rose-300">3,340 frequentist false positives</strong> and{' '}
-              <strong className="text-emerald-300">all 245 giant coding genes to zero</strong>, while
-              uncovering <strong className="text-white">8 new germline Bipolar Disorder risk genes</strong>{' '}
-              missed by{' '}
+              Driven by human-in-the-loop{' '}
+              <strong className="text-purple-200">AI agents powered by the Neon model</strong>, our
+              pseudocount-free Bayesian Beta-Binomial Meta-Regression across{' '}
+              <strong className="text-emerald-300">18,035 LD-pruned coding genes</strong> achieves flat,
+              length-invariant calibration (<strong className="text-emerald-300">0 / 291 giant genes</strong>),
+              recovers 9 of 14 established BipEx v2 loci, and uncovers{' '}
+              <strong className="text-white">8 new germline Bipolar Disorder risk genes</strong> missed by{' '}
               <a
                 href="https://bipex.broadinstitute.org/results"
                 target="_blank"
@@ -172,10 +178,11 @@ export default function App() {
               >
                 bipex.broadinstitute.org/results
               </a>{' '}
-              (plus ultra-rare lithium-pathway kinase <strong className="text-amber-300">DGKB</strong>) —
-              uniting directly into the{' '}
-              <span className="font-semibold text-rose-300">451× NCoR1–HDAC3 valproate complex</span> and a{' '}
-              <span className="font-semibold text-amber-300">169–515× neuronal Ca²⁺ clearance triad</span>.
+              (plus ultra-rare lithium-pathway kinase <strong className="text-amber-300">DGKB</strong> &amp;{' '}
+              <strong className="text-amber-300">TMUB2</strong>) — uniting directly into the{' '}
+              <span className="font-semibold text-rose-300">451× NCoR1–HDAC3 valproate complex</span>, a{' '}
+              <span className="font-semibold text-amber-300">169–515× neuronal Ca²⁺ clearance triad</span>,
+              and a <span className="font-semibold text-purple-300">29× thyroid hormone axis</span>.
             </p>
 
             {/* Shared Linear Predictor Highlight */}
@@ -225,26 +232,26 @@ export default function App() {
             <div className="rounded-2xl border border-emerald-500/30 bg-slate-950/85 p-5 shadow-lg">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Frequentist → Bayesian
+                  Bayesian Calibration
                 </span>
                 <ShieldCheck className="h-4 w-4 text-emerald-400" />
               </div>
-              <div className="mt-2 font-mono text-3xl font-extrabold text-emerald-400">0 / 245</div>
+              <div className="mt-2 font-mono text-3xl font-extrabold text-emerald-400">0 / 291</div>
               <p className="mt-1 text-xs text-slate-400">
-                Giant genes surviving (Freq −log₁₀p inflated 3,340 genes; TTN collapses from 167.4 → log₁₀BF −1.07).
+                Giant coding genes surviving (n_g ≥ 1,500; median log₁₀BF_joint = −0.49, TTN = −1.07).
               </p>
             </div>
 
             <div className="rounded-2xl border border-sky-500/30 bg-slate-950/85 p-5 shadow-lg">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  New Beyond BipEx Browser
+                  New Beyond BipEx v2
                 </span>
                 <Sparkles className="h-4 w-4 text-sky-400" />
               </div>
-              <div className="mt-2 font-mono text-3xl font-extrabold text-sky-300">8 + DGKB</div>
+              <div className="mt-2 font-mono text-3xl font-extrabold text-sky-300">8 + 2</div>
               <p className="mt-1 text-xs text-slate-400">
-                ATP2A2, NCOR1, RBM12, SLC8A2, GRM7, WNK2, HDAC3 &amp; UPF1 at AF ≤ 10⁻³, plus DGKB at 10⁻⁴.
+                ATP2A2, NCOR1, RBM12, SLC8A2, GRM7, WNK2, HDAC3 &amp; UPF1 (AF ≤ 10⁻³), plus DGKB &amp; TMUB2 (10⁻⁴).
               </p>
             </div>
 
