@@ -1,0 +1,3 @@
+group	n_variants_total	n_cov_meta_variants	n_an_strata	lam_meta	phi_fallback	rho_fallback	tau0_null_sd	dataset	af_tag	n_variants_pre_ld	n_variants_post_ld
+meta	6657621	0	646	1.0	18.721	0.05071	0.025	BipEx	af001	6728799	6657621
+meta	6304014	0	472	1.0	17.304	0.05463	0.025	BipEx	af0001	6371140	6304014

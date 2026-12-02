@@ -1,0 +1,10 @@
+node_modules/
+data/
+_vid_preview/
+.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.pyc
+__pycache__/
