@@ -84,7 +84,7 @@ export const PathwayExplorer: React.FC<PathwayExplorerProps> = ({ pathways }) =>
           </div>
           <div className="rounded-2xl border border-amber-400/30 bg-slate-950/90 p-4">
             <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-300">
-              GO:MF · FDR q = 0.0055 at BF ≥ 3
+              GO:MF · FDR q = 0.0055 at log₁₀BF ≥ 3
             </div>
             <div className="mt-1 font-mono text-2xl font-extrabold text-white">322× → 515.3×</div>
             <div className="mt-0.5 text-xs font-semibold text-slate-200">
@@ -143,7 +143,7 @@ export const PathwayExplorer: React.FC<PathwayExplorerProps> = ({ pathways }) =>
                       thresh === t ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
                     }`}
                   >
-                    BF ≥ {t} ({cnt})
+                    log₁₀BF ≥ {t} ({cnt})
                   </button>
                 );
               })}
@@ -279,7 +279,7 @@ export const PathwayExplorer: React.FC<PathwayExplorerProps> = ({ pathways }) =>
             ) : (
               <div className="py-8 text-center text-sm text-slate-400">
                 No {libKind === 'mech' ? 'mechanistic' : 'clinical/DisGeNET'} terms with overlap k ≥ 2 at{' '}
-                <span className="font-mono">log₁₀(BF_joint) ≥ {thresh}</span>. Try switching to BF ≥ 2 or ≥ 3.
+                <span className="font-mono">log₁₀(BF_joint) ≥ {thresh}</span>. Try switching to log₁₀BF ≥ 2 or ≥ 3.
               </div>
             )}
           </div>

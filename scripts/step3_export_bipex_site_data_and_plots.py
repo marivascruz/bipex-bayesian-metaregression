@@ -50,22 +50,22 @@ BIO_NOTES = {
     "ATP2B2": "Plasma membrane Ca²⁺-ATPase 2 (PMCA2) extruding neuronal intracellular calcium; unites pLoF & missense risk.",
     "EIF4A2": "Eukaryotic translation initiation factor 4A2 DEAD-box RNA helicase regulating synaptic protein synthesis.",
     "ATP9A": "P4-ATPase phospholipid flippase governing endosomal recycling and neuronal membrane trafficking.",
-    "SP4": "Brain-enriched Sp4 transcription factor regulating NMDA receptor expression & psychiatric risk (AF <= 10^-4 BF = +2.11).",
+    "SP4": "Brain-enriched Sp4 transcription factor regulating NMDA receptor expression & psychiatric risk (AF <= 10^-4 log10 BF_joint = +2.11).",
     "ATP2A2": "Endoplasmic reticulum Ca²⁺-ATPase (SERCA2). Mendelian cause of Darier disease (classic co-segregation with Bipolar Disorder) & PGC Bipolar GWAS locus; completes neuronal Ca²⁺ clearance triad with ATP2B2 & SLC8A2. Missed on BipEx (p = 4.4e-4) because hard masks dropped 54/101 AM>=0.56 variants.",
     "NCOR1": "Nuclear receptor corepressor 1 forming the obligate epigenetic complex directly with HDAC3 (valproate target). 19 case vs. 4 control coding pLoF singletons (OR ~ 10.8); diluted to p = 0.028 on BipEx by two commoner intronic splice-acceptor sites (MAC 30–35) contributing 55 control carriers.",
-    "RBM12": "RNA-binding motif protein 12 — landmark Steinberg et al. (Nature Genetics 2017) high-penetrance familial psychosis & bipolar disorder gene. Neither pLoF (p = 1.7e-4) nor missense (p = 0.32) reached exome-wide cutoff alone; shared M5 predictor jumps to +4.60.",
-    "SLC8A2": "Brain-specific Na⁺/Ca²⁺ exchanger 2 (NCX2) clearing presynaptic Ca²⁺ after action potentials to govern hippocampal plasticity. Pure AlphaMissense slope (M2 = +3.13; 110 AM>=0.56 sites OR ~ 1.54 vs. 0.84 benign); BipEx hard mask dropped 77/110 damaging missense (p = 0.013).",
-    "GRM7": "Presynaptic metabotropic glutamate receptor 7 (mGluR7) inhibitory autoreceptor linked to bipolar disorder, depression, and lithium-modulated mood circuitry. BipEx tested 0 missense variants (mis_p = NA); tri-axis Constraint + Intercept + AM meta-regression recovers it (M7 = +2.16).",
-    "WNK2": "Brain-enriched serine-threonine kinase regulating neuronal KCC2/NKCC1 chloride cotransporters and cortical GABAergic inhibition. BipEx tested 0 missense variants (mis_p = NA); continuous AM slope isolates 112 AM>=0.85 sites (OR ~ 1.74 vs. 0.89 benign; M2 = +3.19).",
+    "RBM12": "RNA-binding motif protein 12 — landmark Steinberg et al. (Nature Genetics 2017) high-penetrance familial psychosis & bipolar disorder gene. Neither pLoF (p = 1.7e-4) nor missense (p = 0.32) reached exome-wide cutoff alone; shared M5 log10 BF jumps to +4.60.",
+    "SLC8A2": "Brain-specific Na⁺/Ca²⁺ exchanger 2 (NCX2) clearing presynaptic Ca²⁺ after action potentials to govern hippocampal plasticity. Pure AlphaMissense slope (log10 BF_M2 = +3.13; 110 AM>=0.56 sites OR ~ 1.54 vs. 0.84 benign); BipEx hard mask dropped 77/110 damaging missense (p = 0.013).",
+    "GRM7": "Presynaptic metabotropic glutamate receptor 7 (mGluR7) inhibitory autoreceptor linked to bipolar disorder, depression, and lithium-modulated mood circuitry. BipEx tested 0 missense variants (mis_p = NA); tri-axis Constraint + Intercept + AM meta-regression recovers it (log10 BF_M7 = +2.16).",
+    "WNK2": "Brain-enriched serine-threonine kinase regulating neuronal KCC2/NKCC1 chloride cotransporters and cortical GABAergic inhibition. BipEx tested 0 missense variants (mis_p = NA); continuous AM slope isolates 112 AM>=0.85 sites (OR ~ 1.74 vs. 0.89 benign; log10 BF_M2 = +3.19).",
     "HDAC3": "Histone deacetylase 3 — direct obligate catalytic partner of NCOR1 and canonical epigenetic target of the frontline mood stabilizer valproate. 64 AM>=0.56 variants (OR ~ 2.47) fell just short of BipEx cutoff (p = 8.8e-6) because hard filters dropped 30/64 damaging sites.",
-    "UPF1": "Core nonsense-mediated mRNA decay (NMD) RNA helicase (pLI = 1.0, only 3 pLoFs) partnering with translational control genes EIF4A2 & EIF4E2. Rescued by unified baseline intercept (BF_α = +2.35; 122 AM>=0.56 sites OR ~ 1.67) after flat BipEx burden missed (p = 0.11).",
-    "DGKB": "Diacylglycerol kinase beta regulating neuronal IP3/DAG/PKC signaling (canonical lithium target pathway) and established PGC Bipolar GWAS locus. Reaches BF = +2.37 at AF <= 10^-4 (+1.77 at AF <= 10^-3) via AM slope + Intercept (BipEx p = 2.6e-3).",
-    "TMUB2": "Transmembrane and ubiquitin-like domain-containing protein 2; emerges only at ultra-rare AF <= 10^-4 via pLoF slope (M1 = +3.55) after removing a commoner control-enriched frameshift (MAC 153).",
-    "TLR1": "Toll-like receptor 1 (chr4p14) — canonical target of European north-south positive selection; negative intercept (α̂ = -0.25) driven by AF 10^-4–10^-3 variants (drops to BF = +0.96 at AF <= 10^-4), diagnostic of control/ancestry enrichment.",
-    "IRAK2": "Interleukin-1 receptor-associated kinase 2; negative AlphaMissense slope (β̂_AM = -0.32) driven by AF 10^-4–10^-3 variants (drops to BF = +0.89 at AF <= 10^-4), flagged as control-enriched / protective.",
-    "TRIM6-TRIM34": "Readthrough locus; negative pLoF slope (β̂_LoF = -1.07) driven by a single 0/52 control-only frameshift (chr11:5632262:G:GAA; drops to BF = -0.25 at AF <= 10^-4).",
+    "UPF1": "Core nonsense-mediated mRNA decay (NMD) RNA helicase (pLI = 1.0, only 3 pLoFs) partnering with translational control genes EIF4A2 & EIF4E2. Rescued by unified baseline intercept (log10 BF_α = +2.35; 122 AM>=0.56 sites OR ~ 1.67) after flat BipEx burden missed (p = 0.11).",
+    "DGKB": "Diacylglycerol kinase beta regulating neuronal IP3/DAG/PKC signaling (canonical lithium target pathway) and established PGC Bipolar GWAS locus. Reaches log10 BF_joint = +2.37 at AF <= 10^-4 (+1.77 at AF <= 10^-3) via AM slope + Intercept (BipEx p = 2.6e-3).",
+    "TMUB2": "Transmembrane and ubiquitin-like domain-containing protein 2; emerges only at ultra-rare AF <= 10^-4 via pLoF slope (log10 BF_M1 = +3.55) after removing a commoner control-enriched frameshift (MAC 153).",
+    "TLR1": "Toll-like receptor 1 (chr4p14) — canonical target of European north-south positive selection; negative intercept (α̂ = -0.25) driven by AF 10^-4–10^-3 variants (drops to log10 BF_joint = +0.96 at AF <= 10^-4), diagnostic of control/ancestry enrichment.",
+    "IRAK2": "Interleukin-1 receptor-associated kinase 2; negative AlphaMissense slope (β̂_AM = -0.32) driven by AF 10^-4–10^-3 variants (drops to log10 BF_joint = +0.89 at AF <= 10^-4), flagged as control-enriched / protective.",
+    "TRIM6-TRIM34": "Readthrough locus; negative pLoF slope (β̂_LoF = -1.07) driven by a single 0/52 control-only frameshift (chr11:5632262:G:GAA; drops to log10 BF_joint = -0.25 at AF <= 10^-4).",
     "TRIM38": "E3 ubiquitin ligase near the extended MHC / HIST1 region (chr6p22.2); negative constraint slope (β̂_con = -0.92), flagged as control-enriched / protective.",
-    "NHP2": "H/ACA ribonucleoprotein subunit; negative intercept (α̂ = -0.49) driven by two AF 10^-4–10^-3 control-enriched missense variants (3/130 & 33/103; drops to BF = +1.05 at AF <= 10^-4).",
+    "NHP2": "H/ACA ribonucleoprotein subunit; negative intercept (α̂ = -0.49) driven by two AF 10^-4–10^-3 control-enriched missense variants (3/130 & 33/103; drops to log10 BF_joint = +1.05 at AF <= 10^-4).",
 }
 
 
@@ -484,7 +484,7 @@ def main():
         ttn = s[s["gene_name"] == "TTN"].iloc[0]
         ax.scatter([38.0], [float(ttn["log10_BF_joint"])], s=140, color="#b91c1c", marker="*", edgecolors="#facc15", lw=0.9, zorder=7)
         ax.annotate(
-            f"TTN (Freq={ttn['nl10_freq_pre']:.0f}, BF={ttn['log10_BF_joint']:+.2f})",
+            f"TTN (Freq={ttn['nl10_freq_pre']:.0f}, log₁₀BF={ttn['log10_BF_joint']:+.2f})",
             xy=(38.0, float(ttn["log10_BF_joint"])), xytext=(36.8, -1.78),
             fontsize=7.3, fontweight="bold", color="#991b1b", ha="right",
             arrowprops=dict(arrowstyle="-", color="#b91c1c", lw=0.7),
@@ -543,7 +543,7 @@ def main():
             0.03, 0.96,
             f"Freq −log₁₀p ≥ 5.6: {c_info['freq_sig_pre']:,} genes\n"
             f"Giant genes (n≥1,500): {c_info['giants_orig']} → 0\n"
-            f"Bayesian BF_joint ≥ 2: {c_info['bf2']} genes",
+            f"Bayesian log₁₀(BF_joint) ≥ 2: {c_info['bf2']} genes",
             transform=ax.transAxes, va="top", ha="left", fontsize=7.5,
             bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#cbd5e1", alpha=0.92),
         )
@@ -669,20 +669,20 @@ def main():
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels([r["gene_label"] for r in ordered], fontsize=7.8, fontweight="bold")
     ax2.set_xlim(-1.3, 12.4)
-    ax2.set_xlabel("Exact Atomic log₁₀ Bayes Factor: BF_α · M1(pLoF) · M2(AM) · M3(Con)", fontsize=8.5)
-    ax2.set_title("B. Exact Four-Axis Driver Decomposition (All Positive Risk Hits)", fontsize=9.6, fontweight="bold", color="#0f172a")
+    ax2.set_xlabel("Exact Atomic log₁₀ Bayes Factor: log₁₀(BF_α) · log₁₀(BF_M1) · log₁₀(BF_M2) · log₁₀(BF_M3)", fontsize=8.1)
+    ax2.set_title("B. Exact Four-Axis log₁₀(BF) Decomposition (All Positive Risk Hits)", fontsize=9.5, fontweight="bold", color="#0f172a")
     ax2.tick_params(axis="x", labelsize=8)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
     ax2.legend(
         handles=[
-            Patch(facecolor=DRIVER_COLORS["Baseline Intercept"], label="Baseline Intercept (BF_α)"),
-            Patch(facecolor=DRIVER_COLORS["Slope of pLoF"], label="Slope of pLoF (M1)"),
-            Patch(facecolor=DRIVER_COLORS["Slope of AlphaMissense"], label="Slope of AlphaMissense (M2)"),
-            Patch(facecolor=DRIVER_COLORS["Slope of Constraint"], label="Slope of Constraint (M3)"),
+            Patch(facecolor=DRIVER_COLORS["Baseline Intercept"], label="Baseline Intercept (log₁₀ BF_α)"),
+            Patch(facecolor=DRIVER_COLORS["Slope of pLoF"], label="Slope of pLoF (log₁₀ BF_M1)"),
+            Patch(facecolor=DRIVER_COLORS["Slope of AlphaMissense"], label="Slope of AlphaMissense (log₁₀ BF_M2)"),
+            Patch(facecolor=DRIVER_COLORS["Slope of Constraint"], label="Slope of Constraint (log₁₀ BF_M3)"),
         ],
-        loc="lower right", fontsize=6.9, frameon=True, facecolor="white", edgecolor="#cbd5e1",
+        loc="lower right", fontsize=6.7, frameon=True, facecolor="white", edgecolor="#cbd5e1",
     )
 
     fig.tight_layout()

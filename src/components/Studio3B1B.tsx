@@ -714,7 +714,7 @@ export const Studio3B1B: React.FC<Studio3B1BProps> = ({
                           Bayesian Beta-Binomial
                         </div>
                         <div className="mt-1 font-mono text-2xl font-extrabold text-emerald-300">
-                          BF = {simBayesBf.toFixed(2)}
+                          log₁₀BF = {simBayesBf.toFixed(2)}
                         </div>
                         <div className="mt-1 text-[10px] text-emerald-200/80">
                           ✓ Exact Bernoulli singletons · Null
@@ -1173,10 +1173,10 @@ export const Studio3B1B: React.FC<Studio3B1BProps> = ({
                           </div>
                           <div className="space-y-2.5">
                             {[
-                              { lbl: 'Baseline Intercept (BF_α)', val: activePresetRow.bf_intercept, col: '#38bdf8' },
-                              { lbl: 'Slope of pLoF (M1)', val: activePresetRow.bf_lof, col: '#fb7185' },
-                              { lbl: 'Slope of AlphaMissense (M2)', val: activePresetRow.bf_am, col: '#facc15' },
-                              { lbl: 'Slope of Constraint (M3)', val: activePresetRow.bf_con, col: '#c084fc' },
+                              { lbl: 'Baseline Intercept (log₁₀ BF_α)', val: activePresetRow.bf_intercept, col: '#38bdf8' },
+                              { lbl: 'Slope of pLoF (log₁₀ BF_M1)', val: activePresetRow.bf_lof, col: '#fb7185' },
+                              { lbl: 'Slope of AlphaMissense (log₁₀ BF_M2)', val: activePresetRow.bf_am, col: '#facc15' },
+                              { lbl: 'Slope of Constraint (log₁₀ BF_M3)', val: activePresetRow.bf_con, col: '#c084fc' },
                             ].map((bar) => {
                               const maxAbs = Math.max(
                                 3.2,
@@ -1248,7 +1248,7 @@ export const Studio3B1B: React.FC<Studio3B1BProps> = ({
                       </span>
                       <span className="text-slate-500">→</span>
                       <span className="text-emerald-300">
-                        Bayes BF ≥ 2: <strong>{activeCloud.bf2}</strong>
+                        log₁₀BF ≥ 2: <strong>{activeCloud.bf2}</strong>
                       </span>
                       <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300">
                         Giants: {activeCloud.giants_orig} → 0
@@ -1294,12 +1294,12 @@ export const Studio3B1B: React.FC<Studio3B1BProps> = ({
                             {hoveredPt.pt[0]}
                             {hoveredPt.pt[11] === 1 && hoveredPt.pt[3] >= 2 ? '*' : ''}
                           </span>
-                          <span className="text-emerald-300">BF {hoveredPt.pt[3].toFixed(2)}</span>
+                          <span className="text-emerald-300">log₁₀BF {hoveredPt.pt[3].toFixed(2)}</span>
                         </div>
                         <div className="mt-1 space-y-0.5 font-mono text-[10px] text-slate-300">
                           <div>Freq −log₁₀p: {hoveredPt.pt[2].toFixed(2)}</div>
                           <div>
-                            Int: {hoveredPt.pt[4].toFixed(2)} · LoF: {hoveredPt.pt[6].toFixed(2)} · AM:{' '}
+                            log₁₀ Int: {hoveredPt.pt[4].toFixed(2)} · LoF: {hoveredPt.pt[6].toFixed(2)} · AM:{' '}
                             {hoveredPt.pt[7].toFixed(2)} · Con: {hoveredPt.pt[8].toFixed(2)}
                           </div>
                           <div className="text-slate-400">

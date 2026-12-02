@@ -1,0 +1,78 @@
+{
+  "total_duration_sec": 654.21,
+  "total_label": "10:54",
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Meta-Regression Intuition",
+      "subtitle": "Continuous functional severity vs. discrete BipEx burden masks",
+      "start_sec": 0.0,
+      "end_sec": 63.33,
+      "start_label": "0:00",
+      "end_label": "1:03"
+    },
+    {
+      "id": 2,
+      "title": "Why Bayesian > Frequentist",
+      "subtitle": "Pseudocount drift (3,340 FP), sparse MLEs & overdispersion",
+      "start_sec": 63.33,
+      "end_sec": 148.12,
+      "start_label": "1:03",
+      "end_label": "2:28"
+    },
+    {
+      "id": 3,
+      "title": "BipEx v2 Framework & QC",
+      "subtitle": "6.66M LD-pruned coding sites, 646 AN strata & Beta-Binomial",
+      "start_sec": 148.12,
+      "end_sec": 244.42,
+      "start_label": "2:28",
+      "end_label": "4:04"
+    },
+    {
+      "id": 4,
+      "title": "Laplace BMA & 4-Axis Drivers",
+      "subtitle": "Occam regularization, log\u2081\u2080(BF_joint) & atomic driver attribution",
+      "start_sec": 244.42,
+      "end_sec": 308.25,
+      "start_label": "4:04",
+      "end_label": "5:08"
+    },
+    {
+      "id": 5,
+      "title": "Frequentist vs. Bayesian Calibration",
+      "subtitle": "Live morph across BipEx v2 (AF \u2264 10\u207b\u00b3 & AF \u2264 10\u207b\u2074)",
+      "start_sec": 308.25,
+      "end_sec": 362.25,
+      "start_label": "5:08",
+      "end_label": "6:02"
+    },
+    {
+      "id": 6,
+      "title": "New Discoveries I: Ca\u00b2\u207a & Valproate",
+      "subtitle": "Calcium clearance triad & NCoR1\u2013HDAC3 splice audit",
+      "start_sec": 362.25,
+      "end_sec": 484.42,
+      "start_label": "6:02",
+      "end_label": "8:04"
+    },
+    {
+      "id": 7,
+      "title": "New Discoveries II: Synapse & Lithium",
+      "subtitle": "Familial psychosis, empty-mask synaptic, NMD & DAG kinase",
+      "start_sec": 484.42,
+      "end_sec": 581.0,
+      "start_label": "8:04",
+      "end_label": "9:41"
+    },
+    {
+      "id": 8,
+      "title": "Pathway & Drug Convergence",
+      "subtitle": "451\u00d7 NCoR/SMRT, 515\u00d7 Ca\u00b2\u207a pumps & mood-stabilizer targets",
+      "start_sec": 581.0,
+      "end_sec": 654.21,
+      "start_label": "9:41",
+      "end_label": "10:54"
+    }
+  ]
+}

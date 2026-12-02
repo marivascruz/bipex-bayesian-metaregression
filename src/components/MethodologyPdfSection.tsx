@@ -87,7 +87,7 @@ export const MethodologyPdfSection: React.FC<MethodologyPdfSectionProps> = ({ ca
 
           <div className="rounded-2xl border border-slate-800 bg-slate-950/90 p-5">
             <div className="text-xs font-bold uppercase tracking-wider text-purple-400">
-              3 · Exact Laplace Marginal Likelihoods &amp; Omnibus BF_joint
+              3 · Exact Laplace Marginal Likelihoods &amp; Omnibus log₁₀(BF_joint)
             </div>
             <MathTex
               display
@@ -97,6 +97,10 @@ export const MethodologyPdfSection: React.FC<MethodologyPdfSectionProps> = ({ ca
               display
               tex="\mathrm{BF}_{\mathrm{joint}} = \frac{1}{3}\,\mathrm{BF}_{\mathrm{intercept}} + \frac{1}{3}\,\mathrm{BF}_{\beta\text{-only}} + \frac{1}{3}\,\mathrm{BF}_{\mathrm{full}}"
             />
+            <p className="text-xs leading-relaxed text-slate-400">
+              All discovery metrics are reported as base-10 log Bayes factors{' '}
+              <MathTex tex="\log_{10}\mathrm{BF}_{\mathrm{joint}}" /> (<MathTex tex="\log_{10}\mathrm{BF} \ge 2.0 \iff \mathrm{BF} \ge 100" />).
+            </p>
           </div>
 
           <div className="rounded-2xl border border-slate-800 bg-slate-950/90 p-5">
@@ -134,9 +138,9 @@ export const MethodologyPdfSection: React.FC<MethodologyPdfSectionProps> = ({ ca
                       <th className="px-3 py-2.5 text-right">AN Strata</th>
                       <th className="px-3 py-2.5 text-right">φ_c / ρ_c</th>
                       <th className="px-3 py-2.5 text-right">Freq FP</th>
-                      <th className="px-3 py-2.5 text-right">TTN Freq → BF</th>
+                      <th className="px-3 py-2.5 text-right">TTN Freq → log₁₀BF</th>
                       <th className="px-3 py-2.5 text-right">Giants</th>
-                      <th className="px-3 py-2.5 text-right">BF ≥ 2/3/4</th>
+                      <th className="px-3 py-2.5 text-right">log₁₀BF ≥ 2/3/4</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/70 font-mono">
@@ -195,9 +199,9 @@ export const MethodologyPdfSection: React.FC<MethodologyPdfSectionProps> = ({ ca
                     <tr className="border-b border-slate-800 text-slate-400">
                       <th className="py-1">Cutoff</th>
                       <th className="py-1 text-right">Sites</th>
-                      <th className="py-1 text-right">BF_α</th>
-                      <th className="py-1 text-right">BF_β</th>
-                      <th className="py-1 text-right">BF_joint</th>
+                      <th className="py-1 text-right">log₁₀BF_α</th>
+                      <th className="py-1 text-right">log₁₀BF_β</th>
+                      <th className="py-1 text-right">log₁₀BF_j</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/60">

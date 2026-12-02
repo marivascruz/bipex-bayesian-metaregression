@@ -231,7 +231,7 @@ export default function App() {
               </div>
               <div className="mt-2 font-mono text-3xl font-extrabold text-emerald-400">0 / 245</div>
               <p className="mt-1 text-xs text-slate-400">
-                Giant genes surviving (Freq inflated 3,340 genes; TTN collapses from 167.4 → −1.07).
+                Giant genes surviving (Freq −log₁₀p inflated 3,340 genes; TTN collapses from 167.4 → log₁₀BF −1.07).
               </p>
             </div>
 

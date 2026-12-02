@@ -1,0 +1,156 @@
+[
+  {
+    "gene": "RB1CC1",
+    "portal_min_p": 8.906e-12,
+    "portal_ptv_p": 4.314e-10,
+    "portal_mis_p": 0.0175,
+    "bf_joint_af001": 4.23,
+    "bf_joint_af0001": 3.83,
+    "primary_driver": "Slope of pLoF",
+    "driver_profile": "Slope of pLoF",
+    "recovered_bf2": true
+  },
+  {
+    "gene": "ATP2B2",
+    "portal_min_p": 1.34e-11,
+    "portal_ptv_p": 0.0002143,
+    "portal_mis_p": 3.047e-08,
+    "bf_joint_af001": 4.19,
+    "bf_joint_af0001": 4.27,
+    "primary_driver": "Slope of AlphaMissense",
+    "driver_profile": "Slope of AlphaMissense + Slope of pLoF + Baseline Intercept",
+    "recovered_bf2": true
+  },
+  {
+    "gene": "AKAP11",
+    "portal_min_p": 2.333e-11,
+    "portal_ptv_p": 2.333e-11,
+    "portal_mis_p": null,
+    "bf_joint_af001": 8.08,
+    "bf_joint_af0001": 7.59,
+    "primary_driver": "Slope of pLoF",
+    "driver_profile": "Slope of pLoF",
+    "recovered_bf2": true
+  },
+  {
+    "gene": "DOP1A",
+    "portal_min_p": 9.536e-09,
+    "portal_ptv_p": 9.536e-09,
+    "portal_mis_p": 0.5594,
+    "bf_joint_af001": 6.58,
+    "bf_joint_af0001": 7.56,
+    "primary_driver": "Slope of pLoF",
+    "driver_profile": "Slope of pLoF",
+    "recovered_bf2": true
+  },
+  {
+    "gene": "SHANK1",
+    "portal_min_p": 1.225e-08,
+    "portal_ptv_p": 4.587e-08,
+    "portal_mis_p": 0.3673,
+    "bf_joint_af001": 4.32,
+    "bf_joint_af0001": 4.45,
+    "primary_driver": "Slope of pLoF",
+    "driver_profile": "Slope of pLoF",
+    "recovered_bf2": true
+  },
+  {
+    "gene": "KDM5B",
+    "portal_min_p": 1.919e-08,
+    "portal_ptv_p": 2.82e-08,
+    "portal_mis_p": 0.5038,
+    "bf_joint_af001": 6.55,
+    "bf_joint_af0001": 6.96,
+    "primary_driver": "Slope of pLoF",
+    "driver_profile": "Slope of pLoF + Baseline Intercept + Slope of AlphaMissense",
+    "recovered_bf2": true
+  },
+  {
+    "gene": "TERF2",
+    "portal_min_p": 6.622e-08,
+    "portal_ptv_p": 2.354e-05,
+    "portal_mis_p": 0.001832,
+    "bf_joint_af001": 0.96,
+    "bf_joint_af0001": 1.48,
+    "primary_driver": "Slope of AlphaMissense",
+    "driver_profile": "Slope of AlphaMissense",
+    "recovered_bf2": false
+  },
+  {
+    "gene": "ATP9A",
+    "portal_min_p": 7.247e-08,
+    "portal_ptv_p": 5.544e-06,
+    "portal_mis_p": 0.003728,
+    "bf_joint_af001": 2.18,
+    "bf_joint_af0001": 2.47,
+    "primary_driver": "Slope of pLoF",
+    "driver_profile": "Slope of pLoF",
+    "recovered_bf2": true
+  },
+  {
+    "gene": "CUL1",
+    "portal_min_p": 1.193e-07,
+    "portal_ptv_p": 0.001873,
+    "portal_mis_p": 4.291e-05,
+    "bf_joint_af001": 1.3,
+    "bf_joint_af0001": 1.45,
+    "primary_driver": "Slope of AlphaMissense",
+    "driver_profile": "Slope of AlphaMissense + Slope of pLoF",
+    "recovered_bf2": false
+  },
+  {
+    "gene": "EIF4A2",
+    "portal_min_p": 3.072e-07,
+    "portal_ptv_p": 0.000143,
+    "portal_mis_p": 0.001478,
+    "bf_joint_af001": 3.18,
+    "bf_joint_af0001": 3.31,
+    "primary_driver": "Baseline Intercept",
+    "driver_profile": "Baseline Intercept",
+    "recovered_bf2": true
+  },
+  {
+    "gene": "EIF4E2",
+    "portal_min_p": 5.138e-07,
+    "portal_ptv_p": 0.9687,
+    "portal_mis_p": 5.152e-07,
+    "bf_joint_af001": -0.55,
+    "bf_joint_af0001": -0.52,
+    "primary_driver": "Slope of pLoF",
+    "driver_profile": "Slope of pLoF",
+    "recovered_bf2": false
+  },
+  {
+    "gene": "SP4",
+    "portal_min_p": 1.156e-06,
+    "portal_ptv_p": 0.0001126,
+    "portal_mis_p": 0.009441,
+    "bf_joint_af001": 1.94,
+    "bf_joint_af0001": 2.11,
+    "primary_driver": "Slope of pLoF",
+    "driver_profile": "Slope of pLoF + Slope of AlphaMissense",
+    "recovered_bf2": true
+  },
+  {
+    "gene": "FRYL",
+    "portal_min_p": 1.447e-06,
+    "portal_ptv_p": 1.447e-06,
+    "portal_mis_p": 0.2733,
+    "bf_joint_af001": -0.69,
+    "bf_joint_af0001": -0.8,
+    "primary_driver": "Slope of pLoF",
+    "driver_profile": "Slope of pLoF",
+    "recovered_bf2": false
+  },
+  {
+    "gene": "CRACDL",
+    "portal_min_p": 1.836e-06,
+    "portal_ptv_p": 1.836e-06,
+    "portal_mis_p": 0.7016,
+    "bf_joint_af001": 0.15,
+    "bf_joint_af0001": 0.2,
+    "primary_driver": "Slope of pLoF",
+    "driver_profile": "Slope of pLoF",
+    "recovered_bf2": false
+  }
+]

@@ -455,7 +455,7 @@ def render_scene_3(t: float, beats: list[float], S: dict) -> bytes:
     qc_lines = [
         ("✓  64,435 Bipolar cases vs. 168,101 controls across 18,035 genes (AF ≤ 10⁻³ & 10⁻⁴)", C_EMERALD, 6.46),
         ("✕  100% synonymous & non-coding splice_region sites excluded prior to calibration", C_CORAL, 6.02),
-        ("✕  IGLL5 (chr22q11.22) excluded & audited (BF_joint = −0.15; zero hypermutation drift)", C_CORAL, 5.58),
+        ("✕  IGLL5 (chr22q11.22) excluded & audited (log₁₀BF = −0.15; zero hypermutation drift)", C_CORAL, 5.58),
     ]
     for txt, col, yy in qc_lines:
         ax.text(0.95, yy, txt, fontsize=10.3, fontweight="bold", color=col, alpha=a1)
@@ -741,14 +741,14 @@ def render_scene_5(t: float, beats: list[float], S: dict) -> bytes:
         "Primary: BipEx v2 (AF ≤ 10⁻³)",
         S["pts_001"], morph_p, lbl_p,
         {"AKAP11", "DOP1A", "KDM5B", "SHANK1", "ATP2B2", "ATP2A2", "NCOR1", "RBM12", "GRM7", "WNK2"},
-        f"Freq {S['c001']['freq_sig_pre']:,} → Bayes {S['c001']['bf2']}  |  0 / 245 Giants",
+        f"Freq {S['c001']['freq_sig_pre']:,} → log₁₀BF≥2: {S['c001']['bf2']} | 0 Giants",
     )
     _draw_bipex_morph(
         ax, 8.25, 1.08, 7.15, 6.22,
         "Sensitivity: BipEx v2 (AF ≤ 10⁻⁴)",
         S["pts_0001"], morph_p, lbl_p,
         {"AKAP11", "DOP1A", "KDM5B", "SHANK1", "ATP2B2", "ATP2A2", "NCOR1", "RBM12", "DGKB", "WNK2"},
-        f"Freq {S['c0001']['freq_sig_pre']:,} → Bayes {S['c0001']['bf2']}  |  0 / 239 Giants",
+        f"Freq {S['c0001']['freq_sig_pre']:,} → log₁₀BF≥2: {S['c0001']['bf2']} | 0 Giants",
     )
 
     a_leg = ramp(t, 0.4, 1.2)
@@ -818,16 +818,16 @@ def render_scene_6(t: float, beats: list[float], S: dict) -> bytes:
     # LEFT COLUMN: Neuronal Calcium Clearance Triad (ATP2A2*, SLC8A2*, + ATP2B2)
     draw_card(ax, 0.55, 0.56, 7.25, 6.76, edge=C_GOLD if t >= t1 - 0.2 else "#334155", alpha=0.92 * a_intro)
     ax.text(0.86, 6.96, "Neuronal Ca²⁺ Clearance Triad  (169×–515× Enriched)", fontsize=14.2, fontweight="bold", color=C_GOLD, alpha=a_intro)
-    ax.text(0.86, 6.62, "2 NEW genes rescued by Slope of AlphaMissense + established PMCA2 pump", fontsize=9.8, color=FG_MUTED, alpha=a_intro)
+    ax.text(0.86, 6.62, "2 NEW genes rescued by AlphaMissense slope • All bars show atomic log₁₀(BF)", fontsize=9.6, color=FG_MUTED, alpha=a_intro)
 
     left_cards = [
-        ("ATP2A2* (SERCA2)", "BipEx p = 4.4e-4", "BF = +3.92", "AM + Int + Con", C_GOLD,
+        ("ATP2A2* (SERCA2)", "p = 4.4e-4", "log₁₀BF +3.92", "AM + Int + Con", C_GOLD,
          "ER Ca²⁺ pump (Darier disease / Bipolar GWAS)  •  BipEx dropped 54/101 AM ≥ 0.56 sites",
          (1.49, 0.23, 2.89, 1.16), 3.6, 4.60, 0.0),
-        ("SLC8A2* (NCX2)", "BipEx p = 0.013", "BF = +2.43", "Slope of AM", C_GOLD,
-         "Brain Na⁺/Ca²⁺ exchanger (M2 = +3.13, β_AM = +0.31)  •  BipEx dropped 77/110 sites",
+        ("SLC8A2* (NCX2)", "p = 0.013", "log₁₀BF +2.43", "Slope of AM", C_GOLD,
+         "Brain Na⁺/Ca²⁺ exchanger (log₁₀M2 = +3.13, β_AM = +0.31)  •  77/110 sites dropped",
          (-0.21, -0.07, 3.13, -0.35), 3.6, 2.70, 0.55),
-        ("ATP2B2 (PMCA2)", "BipEx p = 1.3e-11", "BF = +4.19", "AM + pLoF + Int", C_EMERALD,
+        ("ATP2B2 (PMCA2)", "p = 1.3e-11", "log₁₀BF +4.19", "AM + pLoF + Int", C_EMERALD,
          "Established plasma-membrane Ca²⁺ pump  •  Completes 3-gene triad (q = 0.0034)",
          (1.40, 1.47, 2.66, -0.23), 3.6, 0.80, 1.10),
     ]
@@ -835,23 +835,23 @@ def render_scene_6(t: float, beats: list[float], S: dict) -> bytes:
         ca = ramp(t, t1 + dly, t1 + dly + 0.85)
         if ca > 0.01:
             draw_card(ax, 0.82, yy, 6.72, 1.72, edge=badge_col, fill=BG_CARD, alpha=0.93 * ca, lw=1.35, z=3)
-            ax.text(1.04, yy + 1.40, title_s, fontsize=11.6, fontweight="bold", color=FG_WHITE, va="center", alpha=ca)
-            ax.text(3.16, yy + 1.40, port_s, fontsize=8.9, fontweight="bold", color=C_CORAL if "*" in title_s else C_EMERALD, va="center", alpha=ca)
-            ax.text(5.72, yy + 1.40, bfj_s, fontsize=10.2, fontweight="bold", color=C_EMERALD, ha="right", va="center", alpha=ca)
-            draw_pill(ax, 7.34, yy + 1.40, badge_s, badge_col, fill_col="#172033", fs=8.3, alpha=ca, ha="right")
-            ax.text(1.04, yy + 0.96, role_s, fontsize=9.2, color=FG_MUTED, va="center", alpha=ca)
+            ax.text(1.04, yy + 1.40, title_s, fontsize=11.4, fontweight="bold", color=FG_WHITE, va="center", alpha=ca)
+            ax.text(3.22, yy + 1.40, port_s, fontsize=8.9, fontweight="bold", color=C_CORAL if "*" in title_s else C_EMERALD, va="center", alpha=ca)
+            ax.text(5.76, yy + 1.40, bfj_s, fontsize=9.8, fontweight="bold", color=C_EMERALD, ha="right", va="center", alpha=ca)
+            draw_pill(ax, 7.34, yy + 1.40, badge_s, badge_col, fill_col="#172033", fs=8.2, alpha=ca, ha="right")
+            ax.text(1.04, yy + 0.96, role_s, fontsize=9.1, color=FG_MUTED, va="center", alpha=ca)
             _draw_4axis_bars(ax, 1.04, yy + 0.30, 6.26, vals4, scale_m, ramp(t, t1 + dly + 0.25, t1 + dly + 1.25), ca)
 
     # RIGHT COLUMN: NCoR1–HDAC3 Valproate Epigenetic Corepressor Complex (100% NEW!)
     draw_card(ax, 8.15, 0.56, 7.30, 6.76, edge=C_CORAL if t >= t2 - 0.2 else "#334155", alpha=0.92 * a_intro)
     ax.text(8.46, 6.96, "NCoR1–HDAC3 Valproate Complex  (451× • 100% NEW)", fontsize=14.0, fontweight="bold", color=C_CORAL, alpha=a_intro)
-    ax.text(8.46, 6.62, "Both subunits missed by BipEx browser — rescued by pLoF & AlphaMissense slopes", fontsize=9.7, color=FG_MUTED, alpha=a_intro)
+    ax.text(8.46, 6.62, "Both subunits missed by BipEx browser • All bars show atomic log₁₀(BF)", fontsize=9.6, color=FG_MUTED, alpha=a_intro)
 
     right_cards = [
-        ("NCOR1* (Corepressor)", "BipEx p = 0.028", "BF = +3.54", "Slope of pLoF", C_CORAL,
-         "19 case vs. 4 ctrl coding pLoF singletons (OR ≈ 10.8; M1 = +4.71, β_LoF = +1.37)",
+        ("NCOR1* (Corepressor)", "p = 0.028", "log₁₀BF +3.54", "Slope of pLoF", C_CORAL,
+         "19 case vs. 4 ctrl coding pLoF singletons (OR ≈ 10.8; log₁₀M1 = +4.71, β_LoF = +1.37)",
          (-0.95, 4.71, -0.68, -0.53), 5.0, 4.60, 0.0),
-        ("HDAC3* (Valproate Target)", "BipEx p = 8.8e-6", "BF = +2.15", "AM + Intercept", C_GOLD,
+        ("HDAC3* (Valproate Target)", "p = 8.8e-6", "log₁₀BF +2.15", "AM + Intercept", C_GOLD,
          "Obligate catalytic partner of NCOR1  •  64 AM ≥ 0.56 sites (OR ≈ 2.47; 30 dropped on BipEx)",
          (1.25, -0.08, 1.66, -0.17), 2.5, 2.70, 0.55),
     ]
@@ -859,11 +859,11 @@ def render_scene_6(t: float, beats: list[float], S: dict) -> bytes:
         ca = ramp(t, t2 + dly, t2 + dly + 0.85)
         if ca > 0.01:
             draw_card(ax, 8.42, yy, 6.76, 1.72, edge=badge_col, fill=BG_CARD, alpha=0.93 * ca, lw=1.35, z=3)
-            ax.text(8.64, yy + 1.40, title_s, fontsize=11.5, fontweight="bold", color=FG_WHITE, va="center", alpha=ca)
-            ax.text(11.30, yy + 1.40, port_s, fontsize=9.0, fontweight="bold", color=C_CORAL, va="center", alpha=ca)
-            ax.text(13.42, yy + 1.40, bfj_s, fontsize=10.3, fontweight="bold", color=C_EMERALD, ha="right", va="center", alpha=ca)
-            draw_pill(ax, 14.98, yy + 1.40, badge_s, badge_col, fill_col="#172033", fs=8.3, alpha=ca, ha="right")
-            ax.text(8.64, yy + 0.96, role_s, fontsize=9.1, color=FG_MUTED, va="center", alpha=ca)
+            ax.text(8.64, yy + 1.40, title_s, fontsize=11.3, fontweight="bold", color=FG_WHITE, va="center", alpha=ca)
+            ax.text(11.42, yy + 1.40, port_s, fontsize=8.9, fontweight="bold", color=C_CORAL, va="center", alpha=ca)
+            ax.text(13.52, yy + 1.40, bfj_s, fontsize=9.8, fontweight="bold", color=C_EMERALD, ha="right", va="center", alpha=ca)
+            draw_pill(ax, 14.98, yy + 1.40, badge_s, badge_col, fill_col="#172033", fs=8.2, alpha=ca, ha="right")
+            ax.text(8.64, yy + 0.96, role_s, fontsize=9.0, color=FG_MUTED, va="center", alpha=ca)
             _draw_4axis_bars(ax, 8.64, yy + 0.30, 6.30, vals4, scale_m, ramp(t, t2 + dly + 0.25, t2 + dly + 1.25), ca)
 
     # Bottom Right Forensic Audit Card: Why BipEx Missed NCOR1!
@@ -871,7 +871,7 @@ def render_scene_6(t: float, beats: list[float], S: dict) -> bytes:
     if ca_aud > 0.01:
         draw_card(ax, 8.42, 0.80, 6.76, 1.72, edge=C_CYAN, fill="#0b1526", alpha=0.95 * ca_aud, lw=1.5, z=3)
         ax.text(8.66, 2.22, "Variant-Level Forensic Audit: Why BipEx Browser Saw p = 0.028 for NCOR1", fontsize=10.4, fontweight="bold", color=C_CYAN, va="center", alpha=ca_aud)
-        ax.text(8.66, 1.76, "•  Clean coding pLoF singletons:  19 cases vs. 4 controls  (OR ≈ 10.8, M1 = +4.71)", fontsize=9.6, fontweight="bold", color=C_EMERALD, va="center", alpha=ca_aud)
+        ax.text(8.66, 1.76, "•  Clean coding pLoF singletons:  19 cases vs. 4 controls  (OR ≈ 10.8, log₁₀M1 = +4.71)", fontsize=9.4, fontweight="bold", color=C_EMERALD, va="center", alpha=ca_aud)
         ax.text(8.66, 1.38, "•  Two commoner intronic splice sites (MAC 30–35):  10 cases vs. 55 controls", fontsize=9.6, fontweight="bold", color=C_CORAL, va="center", alpha=ca_aud)
         ax.text(8.66, 1.02, "→  BipEx flat PTV sum (32 vs. 69) was diluted by those 55 intronic control carriers!", fontsize=9.4, color=FG_WHITE, va="center", alpha=ca_aud)
 
@@ -894,40 +894,40 @@ def render_scene_7(t: float, beats: list[float], S: dict) -> bytes:
     # LEFT COLUMN: RBM12, GRM7, WNK2
     draw_card(ax, 0.55, 0.56, 7.25, 6.76, edge=C_PURPLE if t >= t1 - 0.2 else "#334155", alpha=0.92 * a_intro)
     ax.text(0.86, 6.96, "Familial Psychosis & Empty-Mask Synaptic Genes", fontsize=14.2, fontweight="bold", color=C_PURPLE, alpha=a_intro)
-    ax.text(0.86, 6.62, "Rescues multi-class synergy (M5) & genes with 0 missense tested on BipEx", fontsize=9.8, color=FG_MUTED, alpha=a_intro)
+    ax.text(0.86, 6.62, "Multi-class synergy & empty-mask rescues • All bars show atomic log₁₀(BF)", fontsize=9.6, color=FG_MUTED, alpha=a_intro)
 
     left_cards = [
-        ("RBM12*", "BipEx p = 1.2e-4", "BF = +3.45", "AM + pLoF Slopes", C_GOLD,
-         "Landmark familial psychosis & bipolar gene (Nat. Genet. 2017)  •  M5 jumps to +4.60",
+        ("RBM12*", "p = 1.2e-4", "log₁₀BF +3.45", "AM + pLoF Slopes", C_GOLD,
+         "Landmark familial psychosis & bipolar gene (Nat. Genet. 2017)  •  log₁₀M5 = +4.60",
          (-0.77, 2.08, 2.49, -0.34), 3.0, 4.60, 0.0),
-        ("GRM7* (mGluR7)", "BipEx mis_p = NA", "BF = +2.39", "Con + Int + AM", C_PURPLE,
-         "Presynaptic metabotropic glutamate receptor 7 (0 missense tested on BipEx; M7 = +2.16)",
+        ("GRM7* (mGluR7)", "mis_p = NA", "log₁₀BF +2.39", "Con + Int + AM", C_PURPLE,
+         "Presynaptic metabotropic glutamate receptor 7 (0 missense tested; log₁₀M7 = +2.16)",
          (1.18, 0.11, 1.04, 1.34), 2.2, 2.70, 0.55),
-        ("WNK2*", "BipEx mis_p = NA", "BF = +2.33", "Slope of AM", C_GOLD,
-         "Cortical KCC2/NKCC1 Cl⁻ & GABA polarity kinase (0 missense tested; 112 AM ≥ 0.85 OR ≈ 1.74)",
+        ("WNK2*", "mis_p = NA", "log₁₀BF +2.33", "Slope of AM", C_GOLD,
+         "Cortical KCC2/NKCC1 Cl⁻ & GABA polarity kinase (0 missense; 112 AM ≥ 0.85 OR ≈ 1.74)",
          (-1.01, -0.21, 3.19, -0.51), 3.5, 0.80, 1.10),
     ]
     for title_s, port_s, bfj_s, badge_s, badge_col, role_s, vals4, scale_m, yy, dly in left_cards:
         ca = ramp(t, t1 + dly, t1 + dly + 0.85)
         if ca > 0.01:
             draw_card(ax, 0.82, yy, 6.72, 1.72, edge=badge_col, fill=BG_CARD, alpha=0.93 * ca, lw=1.35, z=3)
-            ax.text(1.04, yy + 1.40, title_s, fontsize=11.8, fontweight="bold", color=FG_WHITE, va="center", alpha=ca)
-            ax.text(2.96, yy + 1.40, port_s, fontsize=9.1, fontweight="bold", color=C_CORAL, va="center", alpha=ca)
-            ax.text(5.32, yy + 1.40, bfj_s, fontsize=10.4, fontweight="bold", color=C_EMERALD, ha="right", va="center", alpha=ca)
-            draw_pill(ax, 7.34, yy + 1.40, badge_s, badge_col, fill_col="#172033", fs=8.3, alpha=ca, ha="right")
-            ax.text(1.04, yy + 0.96, role_s, fontsize=9.1, color=FG_MUTED, va="center", alpha=ca)
+            ax.text(1.04, yy + 1.40, title_s, fontsize=11.4, fontweight="bold", color=FG_WHITE, va="center", alpha=ca)
+            ax.text(3.04, yy + 1.40, port_s, fontsize=8.9, fontweight="bold", color=C_CORAL, va="center", alpha=ca)
+            ax.text(5.58, yy + 1.40, bfj_s, fontsize=9.8, fontweight="bold", color=C_EMERALD, ha="right", va="center", alpha=ca)
+            draw_pill(ax, 7.34, yy + 1.40, badge_s, badge_col, fill_col="#172033", fs=8.2, alpha=ca, ha="right")
+            ax.text(1.04, yy + 0.96, role_s, fontsize=9.0, color=FG_MUTED, va="center", alpha=ca)
             _draw_4axis_bars(ax, 1.04, yy + 0.30, 6.26, vals4, scale_m, ramp(t, t1 + dly + 0.25, t1 + dly + 1.25), ca)
 
     # RIGHT COLUMN: UPF1, DGKB (AF <= 10^-4), + 4-Axis Summary Card
     draw_card(ax, 8.15, 0.56, 7.30, 6.76, edge=C_CYAN if t >= t2 - 0.2 else "#334155", alpha=0.92 * a_intro)
     ax.text(8.46, 6.96, "mRNA Decay, Lithium Signaling & 4-Axis Driver Shift", fontsize=14.2, fontweight="bold", color=C_CYAN, alpha=a_intro)
-    ax.text(8.46, 6.62, "Baseline Intercept & ultra-rare AF ≤ 10⁻⁴ sensitivity uncover additional loci", fontsize=9.7, color=FG_MUTED, alpha=a_intro)
+    ax.text(8.46, 6.62, "Baseline Intercept & AF ≤ 10⁻⁴ sensitivity • All bars show atomic log₁₀(BF)", fontsize=9.6, color=FG_MUTED, alpha=a_intro)
 
     right_cards = [
-        ("UPF1* (NMD Helicase)", "BipEx p = 0.106", "BF = +2.02", "Baseline Intercept", C_CYAN,
+        ("UPF1* (NMD Helicase)", "p = 0.106", "log₁₀BF +2.02", "Baseline Intercept", C_CYAN,
          "Core nonsense-mediated mRNA decay helicase (pLI = 1.0; α̂ = +0.38; pairs with EIF4A2)",
          (2.35, -0.05, -0.51, -0.56), 2.8, 4.60, 0.0),
-        ("DGKB† (AF ≤ 10⁻⁴)", "BipEx p = 2.6e-3", "BF = +2.37", "AM + Intercept", C_GOLD,
+        ("DGKB† (AF ≤ 10⁻⁴)", "p = 2.6e-3", "log₁₀BF +2.37", "AM + Intercept", C_GOLD,
          "Diacylglycerol kinase β in IP₃/DAG/PKC lithium signaling & PGC Bipolar GWAS locus",
          (1.27, 0.11, 1.64, 0.19), 2.5, 2.70, 0.55),
     ]
@@ -935,11 +935,11 @@ def render_scene_7(t: float, beats: list[float], S: dict) -> bytes:
         ca = ramp(t, t2 + dly, t2 + dly + 0.85)
         if ca > 0.01:
             draw_card(ax, 8.42, yy, 6.76, 1.72, edge=badge_col, fill=BG_CARD, alpha=0.93 * ca, lw=1.35, z=3)
-            ax.text(8.64, yy + 1.40, title_s, fontsize=11.6, fontweight="bold", color=FG_WHITE, va="center", alpha=ca)
-            ax.text(11.12, yy + 1.40, port_s, fontsize=9.1, fontweight="bold", color=C_CORAL, va="center", alpha=ca)
-            ax.text(13.34, yy + 1.40, bfj_s, fontsize=10.3, fontweight="bold", color=C_EMERALD, ha="right", va="center", alpha=ca)
-            draw_pill(ax, 14.98, yy + 1.40, badge_s, badge_col, fill_col="#172033", fs=8.2, alpha=ca, ha="right")
-            ax.text(8.64, yy + 0.96, role_s, fontsize=9.1, color=FG_MUTED, va="center", alpha=ca)
+            ax.text(8.64, yy + 1.40, title_s, fontsize=11.3, fontweight="bold", color=FG_WHITE, va="center", alpha=ca)
+            ax.text(11.16, yy + 1.40, port_s, fontsize=8.9, fontweight="bold", color=C_CORAL, va="center", alpha=ca)
+            ax.text(13.48, yy + 1.40, bfj_s, fontsize=9.8, fontweight="bold", color=C_EMERALD, ha="right", va="center", alpha=ca)
+            draw_pill(ax, 14.98, yy + 1.40, badge_s, badge_col, fill_col="#172033", fs=8.1, alpha=ca, ha="right")
+            ax.text(8.64, yy + 0.96, role_s, fontsize=9.0, color=FG_MUTED, va="center", alpha=ca)
             _draw_4axis_bars(ax, 8.64, yy + 0.30, 6.30, vals4, scale_m, ramp(t, t2 + dly + 0.25, t2 + dly + 1.25), ca)
 
     # Bottom Right Summary Card: 4-Axis Driver Distribution (New vs Established)
@@ -974,9 +974,9 @@ def render_scene_8(t: float, beats: list[float], S: dict) -> bytes:
 
     path_mods = [
         ("451×  NCoR/SMRT Chromatin Complex  (q = 0.013)", "NCOR1* (+3.54) & HDAC3* (+2.15)  •  100% NEW beyond BipEx!", C_CORAL, 5.82),
-        ("322× → 515×  P-Type Ca²⁺ Pumps  (q = 0.0055)", "ATP2B2 (+4.19) & ATP2A2* (+3.92)  •  Tightens sharply at BF ≥ 10³", C_GOLD, 4.72),
+        ("322× → 515×  P-Type Ca²⁺ Pumps  (q = 0.0055)", "ATP2B2 (+4.19) & ATP2A2* (+3.92)  •  Tightens at log₁₀BF ≥ 3", C_GOLD, 4.72),
         ("169×  Excitable Membrane Conduction  (q = 0.0034)", "ATP2B2, ATP2A2* & SLC8A2*  •  251× Cytosolic Ca²⁺ Clearance", C_EMERALD, 3.62),
-        ("42×–50×  Postsynaptic Density  &  19× Psychosis", "SHANK1, ATP2B2, GRM7*, RBM12* & SP4 (BF ≥ 10³–10⁴)", C_PURPLE, 2.52),
+        ("42×–50×  Postsynaptic Density  &  19× Psychosis", "SHANK1, ATP2B2, GRM7*, RBM12* & SP4 (log₁₀BF ≥ 3–4)", C_PURPLE, 2.52),
     ]
     for title_s, desc_s, col, yy in path_mods:
         ba = ramp(t, 0.6 + (5.82 - yy) * 0.25, 1.4 + (5.82 - yy) * 0.25)
@@ -1024,7 +1024,7 @@ SCENE_CHAPTER_META = {
     1: ("Meta-Regression Intuition", "Continuous functional severity vs. discrete BipEx burden masks"),
     2: ("Why Bayesian > Frequentist", "Pseudocount drift (3,340 FP), sparse MLEs & overdispersion"),
     3: ("BipEx v2 Framework & QC", "6.66M LD-pruned coding sites, 646 AN strata & Beta-Binomial"),
-    4: ("Laplace BMA & 4-Axis Drivers", "Occam regularization, BF_joint & atomic driver attribution"),
+    4: ("Laplace BMA & 4-Axis Drivers", "Occam regularization, log₁₀(BF_joint) & atomic driver attribution"),
     5: ("Frequentist vs. Bayesian Calibration", "Live morph across BipEx v2 (AF ≤ 10⁻³ & AF ≤ 10⁻⁴)"),
     6: ("New Discoveries I: Ca²⁺ & Valproate", "Calcium clearance triad & NCoR1–HDAC3 splice audit"),
     7: ("New Discoveries II: Synapse & Lithium", "Familial psychosis, empty-mask synaptic, NMD & DAG kinase"),
@@ -1096,32 +1096,32 @@ def build_video():
             "And instead of forcing a single brittle frequentist model, Bayesian model averaging integrates smoothly across every moderator subset—delivering calibrated evidence and exact four-axis driver attribution."
         ]),
         (3, [
-            "Let us trace how this framework operates on the public bipolar exome version two dataset. Starting from thirty-two million raw rows, we retain strictly protein-altering germline coding variants—loss-of-function, missense, and inframe indels—excluding one hundred percent of synonymous and non-coding splice-region variants. We also exclude and separately audit the immunoglobulin lambda-like locus on chromosome twenty-two for B-cell somatic hypermutation and paralogous misalignment, where its combined Bayes factor stays flat at minus zero-point-one-five. Within each gene, we stream unphased linkage disequilibrium matrices per chromosome and greedily prune seventy-one thousand coupled coding variants above absolute r equals point zero five, leaving six-point-six-six million independent coding sites across eighteen thousand genes.",
+            "Let us trace how this framework operates on the public bipolar exome version two dataset. Starting from thirty-two million raw rows, we retain strictly protein-altering germline coding variants—loss-of-function, missense, and inframe indels—excluding one hundred percent of synonymous and non-coding splice-region variants. We also exclude and separately audit the immunoglobulin lambda-like locus on chromosome twenty-two for B-cell somatic hypermutation and paralogous misalignment, where its combined log-ten Bayes factor stays flat at minus zero-point-one-five. Within each gene, we stream unphased linkage disequilibrium matrices per chromosome and greedily prune seventy-one thousand coupled coding variants above absolute r equals point zero five, leaving six-point-six-six million independent coding sites across eighteen thousand genes.",
             "Every independent allele count enters our exact pseudocount-free Beta-Binomial likelihood. Whenever total allele count equals one, the Beta-Binomial probability simplifies algebraically to an exact Bernoulli trial independent of overdispersion—completely eliminating singleton Firth drift. For multi-carrier variants, an empirical cohort concentration parameter phi of eighteen-point-seven absorbs subtle sub-cohort clustering.",
             "To account for uneven sequencing coverage across contributing biobanks, variants are binned into six hundred and forty-six discrete case-and-control haplotype strata regularized with Empirical-Bayes ridge shrinkage and centered so bulk score equals zero. Pairing signed parameter estimates with an ultra-rare sensitivity sweep below one in ten thousand also separates genuine germline risk from five control-enriched loci."
         ]),
         (4, [
             "To convert this likelihood into calibrated gene-level evidence, we compute exact Laplace marginal likelihoods. Because Gaussian priors render the log-posterior strictly concave, damped Newton-Raphson converges to the unique maximum a posteriori estimate and its curvature Hessian, automatically applying Occam's razor so unsupported slopes are penalized rather than overfit.",
             "We evaluate all seven non-empty subsets of loss-of-function, AlphaMissense, and constraint across three prior effect-size scales, comparing every alternative against the Empirical-Bayes background null whose intercept dispersion tau-zero is estimated across the central ninety-nine percent of the exome.",
-            "Averaging equally over baseline-only, slope-only, and full models gives our combined omnibus Bayes factor—and decomposing each discovery into four atomic single-axis Bayes factors reveals whether each bipolar association is driven by the baseline intercept, the slope of loss-of-function, the slope of AlphaMissense, or the slope of evolutionary constraint."
+            "Averaging equally over baseline-only, slope-only, and full models gives our combined omnibus Bayes factor, reported on the log base ten scale—and decomposing each discovery into four atomic single-axis log-ten Bayes factors reveals whether each bipolar association is driven by the baseline intercept, the slope of loss-of-function, the slope of AlphaMissense, or the slope of evolutionary constraint."
         ]),
         (5, [
             "Now watch frequentist meta-regression on the horizontal axis compared directly against our Bayesian Beta-Binomial meta-regression on the vertical axis across the entire bipolar exome—both at our primary cutoff of one in one thousand on the left and our ultra-rare sensitivity sweep of one in ten thousand on the right.",
             "As we morph from frequentist minus log-ten p-values into Bayesian log-ten joint Bayes factors, over three thousand three hundred frequentist false positives—including every single giant coding gene across the entire human exome—collapse directly into the null band below zero.",
-            "Above the discovery threshold of Bayes factor one hundred, just twenty-one loci emerge cleanly: sixteen positive germline risk genes—eight recovering landmark browser hits and eight completely new bipolar discoveries missed by the public browser—color-coded by their primary meta-regression driver."
+            "Above the discovery threshold of log-ten Bayes factor two—corresponding to a raw Bayes factor of one hundred—just twenty-one loci emerge cleanly: sixteen positive germline risk genes—eight recovering landmark browser hits and eight completely new bipolar discoveries missed by the public browser—color-coded by their primary meta-regression driver."
         ]),
         (6, [
             "Now let us dive into the new bipolar disorder genes discovered at log-ten Bayes factor two or higher that the public bipolar exome browser did not capture. Remarkably, the very first four newly discovered genes assemble directly into two famous biological complexes central to bipolar neurobiology.",
-            "On the left, continuous AlphaMissense slopes complete a three-gene neuronal calcium clearance triad. First, the endoplasmic reticulum calcium pump that causes Mendelian Darier disease—a classic dermatological condition that co-segregates with bipolar disorder—reaches Bayes factor three-point-nine-two through a synergy of AlphaMissense slope, baseline intercept, and evolutionary constraint; the public browser saw only p equals four-point-four times ten to the minus four because its rigid mask dropped over half of the damaging missense alleles. Second, the brain-specific sodium-calcium exchanger reaches Bayes factor two-point-four-three purely through its AlphaMissense slope after the browser dropped seventy-seven of its one hundred and ten damaging missense variants. Together with the established plasma-membrane calcium pump below, all three neuronal calcium-clearing transporters unite at one hundred and sixty-nine fold enrichment.",
-            "On the right, our framework uncovers both subunits of the nuclear receptor corepressor and histone deacetylase three complex—the direct epigenetic target of the frontline mood stabilizer valproate—which was completely missed by the public browser. Histone deacetylase three reaches Bayes factor two-point-one-five via AlphaMissense slope and baseline intercept. And our variant-level audit reveals why the nuclear receptor corepressor itself was missed at p equals zero-point-zero-two-eight on the browser: its clean coding truncating singletons show nineteen cases versus just four controls—an odds ratio near eleven—yielding a massive loss-of-function slope of four-point-seven-one, whereas the browser's flat truncating sum was diluted by two commoner intronic splice-acceptor sites injecting fifty-five control carriers."
+            "On the left, continuous AlphaMissense slopes complete a three-gene neuronal calcium clearance triad. First, the endoplasmic reticulum calcium pump that causes Mendelian Darier disease—a classic dermatological condition that co-segregates with bipolar disorder—reaches a log-ten Bayes factor of three-point-nine-two through a synergy of AlphaMissense slope, baseline intercept, and evolutionary constraint; the public browser saw only p equals four-point-four times ten to the minus four because its rigid mask dropped over half of the damaging missense alleles. Second, the brain-specific sodium-calcium exchanger reaches a log-ten Bayes factor of two-point-four-three purely through its AlphaMissense slope after the browser dropped seventy-seven of its one hundred and ten damaging missense variants. Together with the established plasma-membrane calcium pump below, all three neuronal calcium-clearing transporters unite at one hundred and sixty-nine fold enrichment.",
+            "On the right, our framework uncovers both subunits of the nuclear receptor corepressor and histone deacetylase three complex—the direct epigenetic target of the frontline mood stabilizer valproate—which was completely missed by the public browser. Histone deacetylase three reaches a log-ten Bayes factor of two-point-one-five via AlphaMissense slope and baseline intercept. And our variant-level audit reveals why the nuclear receptor corepressor itself was missed at p equals zero-point-zero-two-eight on the browser: its clean coding truncating singletons show nineteen cases versus just four controls—an odds ratio near eleven—yielding a massive loss-of-function slope log-ten Bayes factor of four-point-seven-one, whereas the browser's flat truncating sum was diluted by two commoner intronic splice-acceptor sites injecting fifty-five control carriers."
         ]),
         (7, [
             "Our second half of new bipolar discoveries extends across familial psychosis, empty-mask synaptic receptors, messenger R-N-A surveillance, and lithium signaling—and reveals a striking four-axis driver shift.",
-            "On the left, the landmark familial psychosis and bipolar R-N-A-binding protein reaches Bayes factor three-point-four-five by uniting AlphaMissense and loss-of-function slopes into a joint score of four-point-six-zero after split browser tests fell short. Right beneath it, both presynaptic metabotropic glutamate receptor seven—linked to mood circuitry and lithium response—and a brain-enriched cortical kinase governing neuronal chloride transport and G-A-B-A inhibition had zero missense variants tested on the public browser. Continuous constraint, baseline intercept, and AlphaMissense slopes recover both genes cleanly.",
-            "On the right, the core nonsense-mediated messenger R-N-A decay helicase—which has virtually no truncating alleles due to extreme intolerance—emerges via its baseline intercept, partnering with translational initiation hits. And in our ultra-rare one-in-ten-thousand sensitivity sweep, diacylglycerol kinase beta—sitting directly inside the canonical lithium phosphatidylinositol and protein kinase C signaling pathway—reaches Bayes factor two-point-three-seven through AlphaMissense slope and baseline intercept. Overall, while established browser hits are seventy-five percent loss-of-function driven, eighty-seven-point-five percent of our eight new bipolar discoveries are propelled by functional slopes—led by AlphaMissense in five of eight genes."
+            "On the left, the landmark familial psychosis and bipolar R-N-A-binding protein reaches a log-ten Bayes factor of three-point-four-five by uniting AlphaMissense and loss-of-function slopes into a joint log-ten Bayes factor of four-point-six-zero after split browser tests fell short. Right beneath it, both presynaptic metabotropic glutamate receptor seven—linked to mood circuitry and lithium response—and a brain-enriched cortical kinase governing neuronal chloride transport and G-A-B-A inhibition had zero missense variants tested on the public browser. Continuous constraint, baseline intercept, and AlphaMissense slopes recover both genes cleanly.",
+            "On the right, the core nonsense-mediated messenger R-N-A decay helicase—which has virtually no truncating alleles due to extreme intolerance—emerges via its baseline intercept, partnering with translational initiation hits. And in our ultra-rare one-in-ten-thousand sensitivity sweep, diacylglycerol kinase beta—sitting directly inside the canonical lithium phosphatidylinositol and protein kinase C signaling pathway—reaches a log-ten Bayes factor of two-point-three-seven through AlphaMissense slope and baseline intercept. Overall, while established browser hits are seventy-five percent loss-of-function driven, eighty-seven-point-five percent of our eight new bipolar discoveries are propelled by functional slopes—led by AlphaMissense in five of eight genes."
         ]),
         (8, [
-            "Finally, testing exact-universe over-representation across all eighteen thousand pruned coding genes proves that these new bipolar discoveries converge onto coherent, false-discovery-rate-significant biology. The nuclear receptor corepressor and histone deacetylase three complex enriches four hundred and fifty-one fold—powered one hundred percent by two newly discovered genes. P-type calcium transporter activity tightens from three hundred and twenty-two fold at Bayes factor one hundred to five hundred and fifteen fold at Bayes factor one thousand, while the three-gene calcium clearance triad enriches excitable membrane conduction one hundred and sixty-nine fold and cytosolic calcium reduction two hundred and fifty-one fold.",
+            "Finally, testing exact-universe over-representation across all eighteen thousand pruned coding genes proves that these new bipolar discoveries converge onto coherent, false-discovery-rate-significant biology. The nuclear receptor corepressor and histone deacetylase three complex enriches four hundred and fifty-one fold—powered one hundred percent by two newly discovered genes. P-type calcium transporter activity tightens from three hundred and twenty-two fold at log-ten Bayes factor two to five hundred and fifteen fold at log-ten Bayes factor three, while the three-gene calcium clearance triad enriches excitable membrane conduction one hundred and sixty-nine fold and cytosolic calcium reduction two hundred and fifty-one fold.",
             "Mapped onto bipolar pharmacology on the right, our Bayesian meta-regression unites the entire rare-variant landscape across four clinical pillars: the newly discovered valproate histone deacetylase corepressor axis, lithium signaling spanning both glycogen synthase kinase three beta anchoring and diacylglycerol kinase beta, the complete neuronal calcium and chloride excitability network, and postsynaptic psychosis and messenger R-N-A surveillance—all calibrated with zero giant-gene false positives."
         ]),
     ]

@@ -1,5 +1,5 @@
 node_modules/
-data/
+/data/
 _vid_preview/
 .DS_Store
 *.aux

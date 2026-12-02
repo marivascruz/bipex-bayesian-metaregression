@@ -1,0 +1,87 @@
+{
+  "cohorts": [
+    {
+      "af_tag": "af001",
+      "af_label": "AF \u2264 0.001",
+      "n_cases": 64435,
+      "n_controls": 168101,
+      "n_variants_pre_ld": 6728799,
+      "n_variants_post_ld": 6657621,
+      "n_an_strata": 646,
+      "phi_c": 18.72,
+      "rho_c": 0.0507,
+      "tau0": 0.025,
+      "n_genes": 18035,
+      "freq_sig_pre": 3340,
+      "giants_orig": 245,
+      "giants_bf": 0,
+      "ttn_orig": 167.41,
+      "ttn_bf": -1.07,
+      "bf2": 21,
+      "bf3": 11,
+      "bf4": 6
+    },
+    {
+      "af_tag": "af0001",
+      "af_label": "AF \u2264 0.0001",
+      "n_cases": 64435,
+      "n_controls": 168101,
+      "n_variants_pre_ld": 6371140,
+      "n_variants_post_ld": 6304014,
+      "n_an_strata": 472,
+      "phi_c": 17.3,
+      "rho_c": 0.0546,
+      "tau0": 0.025,
+      "n_genes": 18014,
+      "freq_sig_pre": 4417,
+      "giants_orig": 239,
+      "giants_bf": 0,
+      "ttn_orig": 217.89,
+      "ttn_bf": -1.17,
+      "bf2": 20,
+      "bf3": 10,
+      "bf4": 5
+    }
+  ],
+  "driver_counts": {
+    "all_af001": {
+      "Slope of pLoF": 8,
+      "Slope of AlphaMissense": 7,
+      "Baseline Intercept": 4,
+      "Slope of Constraint": 2
+    },
+    "clean_risk_af001": {
+      "Slope of pLoF": 7,
+      "Slope of AlphaMissense": 6,
+      "Baseline Intercept": 2,
+      "Slope of Constraint": 1
+    },
+    "novel_risk_af001": {
+      "Slope of AlphaMissense": 5,
+      "Slope of pLoF": 1,
+      "Slope of Constraint": 1,
+      "Baseline Intercept": 1
+    },
+    "total_hits": 21,
+    "clean_risk_hits": 16,
+    "novel_clean_risk_hits": 8,
+    "established_recovered": 8,
+    "portal_total_sig": 14
+  },
+  "igll5_audit": [
+    {
+      "af_tag": "af001",
+      "n_variants": 161,
+      "bf_intercept": 0.01,
+      "bf_beta": -0.25,
+      "bf_joint": -0.15
+    },
+    {
+      "af_tag": "af0001",
+      "n_variants": 155,
+      "bf_intercept": 0.2,
+      "bf_beta": -0.18,
+      "bf_joint": 0.04
+    }
+  ]
+}
