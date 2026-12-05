@@ -1,0 +1,108 @@
+{
+  "schema": "paper2agent/v1",
+  "site_id": "bipex-bayesian-metaregression",
+  "server_name": "bipex-bipolar-bbmr-paper2agent",
+  "version": "1.0.0",
+  "protocol": "MCP (JSON-RPC 2.0 over stdio)",
+  "protocol_version": "2024-11-05",
+  "paper": {
+    "title": "Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder",
+    "authors": [
+      "Manuel A. Rivas"
+    ],
+    "affiliation": "Department of Biomedical Data Science, Stanford University",
+    "preprint_id": "BIORXIV/2026/770872",
+    "manuscript_pdf_url": "https://marivascruz.github.io/bipex-bayesian-metaregression/docs/bipex_bayesian_metaregression_manuscript.pdf",
+    "portal_url": "https://marivascruz.github.io/bipex-bayesian-metaregression/",
+    "repository_url": "https://github.com/marivascruz/bipex-bayesian-metaregression",
+    "package_url": "https://github.com/marivascruz/betabinom-metaregression"
+  },
+  "entrypoint": {
+    "language": "python3",
+    "script": "paper2agent/src/bipex_bbmr_mcp.py",
+    "raw_script_url": "https://raw.githubusercontent.com/marivascruz/bipex-bayesian-metaregression/main/paper2agent/src/bipex_bbmr_mcp.py",
+    "zero_dependency_stdlib": true,
+    "claude_mcp_add": "claude mcp add bipex-bipolar-bbmr-paper2agent --scope user -- python3 /path/to/bipex-bayesian-metaregression/paper2agent/src/bipex_bbmr_mcp.py",
+    "one_line_remote_install": "mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/marivascruz/bipex-bayesian-metaregression/main/paper2agent/src/bipex_bbmr_mcp.py -o ~/.rivas-paper2agent/bipex_bbmr_mcp.py && claude mcp add bipex-bipolar-bbmr-paper2agent --scope user -- python3 ~/.rivas-paper2agent/bipex_bbmr_mcp.py"
+  },
+  "capabilities": {
+    "tools": [
+      {
+        "name": "get_bipex_calibration",
+        "description": "Return BipEx v2 calibration (64,435 cases, 168,101 controls, 646 strata, phi_c=18.72, 0/291 giants, IGLL5 audit)."
+      },
+      {
+        "name": "query_bipex_discoveries",
+        "description": "Query BipEx v2 primary (AF <= 10^-3) or ultra-rare sensitivity (AF <= 10^-4) bipolar disorder discoveries."
+      },
+      {
+        "name": "compare_bipex_portal_14",
+        "description": "Compare BBMR head-to-head against all 14 established bipex.broadinstitute.org exome-wide significant genes."
+      },
+      {
+        "name": "query_bipex_pathways",
+        "description": "Query FDR-significant bipolar complexes (NCOR1-HDAC3 valproate, Ca2+ clearance triad, thyroid signaling)."
+      },
+      {
+        "name": "get_pharmacological_complexes",
+        "description": "Return structured pharmacological synthesis tying discovered BipEx v2 genes to valproate, lithium, and Ca2+ homeostasis."
+      },
+      {
+        "name": "compute_bipex_strata_offset",
+        "description": "Compute exact exposure-calibrated case-allele probability mu_i across BipEx v2 (AN_case, AN_ctrl) coverage strata."
+      }
+    ],
+    "resources": [
+      {
+        "uri": "paper://bipex/metadata",
+        "name": "BipEx v2 Bipolar BBMR Metadata",
+        "mimeType": "application/json"
+      },
+      {
+        "uri": "paper://bipex/abstract",
+        "name": "Manuscript Abstract",
+        "mimeType": "text/plain"
+      },
+      {
+        "uri": "paper://bipex/calibration",
+        "name": "BipEx v2 Calibration & IGLL5 Audit",
+        "mimeType": "application/json"
+      },
+      {
+        "uri": "paper://bipex/portal-14-comparison",
+        "name": "Head-to-Head vs 14 BipEx v2 Browser Genes",
+        "mimeType": "application/json"
+      }
+    ],
+    "prompts": [
+      {
+        "name": "compare_with_bipex_browser",
+        "description": "Compare BBMR recoveries against all 14 bipex.broadinstitute.org browser genes and summarize the 8 new risk genes."
+      },
+      {
+        "name": "explore_valproate_calcium_complexes",
+        "description": "Synthesize the NCOR1-HDAC3 valproate corepressor and ATP2A2/SLC8A2/ATP2B2 calcium-clearance complexes."
+      },
+      {
+        "name": "inspect_bipex_gene",
+        "description": "Audit a bipolar disorder gene across AF<=10^-3 and AF<=10^-4 scans."
+      }
+    ]
+  },
+  "sample_prompts": [
+    "Compare BBMR discoveries against all 14 established bipex.broadinstitute.org genes.",
+    "Explain how NCOR1-HDAC3 and ATP2A2/SLC8A2/ATP2B2 connect bipolar rare-variant risk to valproate and Ca2+ homeostasis.",
+    "Inspect the ultra-rare AF<=10^-4 sensitivity hits TMUB2 and DGKB."
+  ],
+  "validation": {
+    "status": "PASSED",
+    "verified_at": "2026-12-05T20:05:27Z",
+    "self_test_checks": {
+      "primary_discoveries": 21,
+      "portal_14_recovered": "9/14",
+      "ncor1_bf_joint": 3.54,
+      "atp2a2_bf_joint": 3.92
+    },
+    "verified_rpc_calls": 4
+  }
+}
