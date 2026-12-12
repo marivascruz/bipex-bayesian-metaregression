@@ -3,7 +3,6 @@
 > Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder (Manuel A. Rivas, Department of Biomedical Data Science, Stanford University)
 
 - Interactive Portal: https://marivascruz.github.io/bipex-bayesian-metaregression/
-- Manuscript PDF: https://marivascruz.github.io/bipex-bayesian-metaregression/docs/bipex_bayesian_metaregression_manuscript.pdf
 - GitHub Repository: https://github.com/marivascruz/bipex-bayesian-metaregression
 - Paper2Agent Metadata (JSON): https://marivascruz.github.io/bipex-bayesian-metaregression/paper2agent/metadata.json
 - Paper2Agent MCP Server Script: https://raw.githubusercontent.com/marivascruz/bipex-bayesian-metaregression/main/paper2agent/src/bipex_bbmr_mcp.py
@@ -18,7 +17,7 @@
 - **`compute_bipex_strata_offset`** — Compute exact exposure-calibrated case-allele probability mu_i across BipEx v2 (AN_case, AN_ctrl) coverage strata.
 
 ## MCP Resources (4)
-- **`paper://bipex/metadata`** (`application/json`) — Paper2Agent metadata, bioRxiv ID, manuscript PDF URL, and software links.
+- **`paper://bipex/metadata`** (`application/json`) — Paper2Agent metadata, bioRxiv ID, and software links.
 - **`paper://bipex/abstract`** (`text/plain`) — Full abstract of the 12-page BipEx v2 Bipolar manuscript.
 - **`paper://bipex/calibration`** (`application/json`) — Cohort overdispersion, giant-gene collapse, and IGLL5 audit.
 - **`paper://bipex/portal-14-comparison`** (`application/json`) — Side-by-side comparison across all 14 established bipex.broadinstitute.org genes.

@@ -118,7 +118,7 @@ export default function App() {
               Pathways
             </a>
             <a href="#methodology" className="transition hover:text-purple-300">
-              Manuscript PDF
+              Methodology
             </a>
             <a
               href="https://marivascruz.github.io/"
@@ -208,13 +208,11 @@ export default function App() {
                 Watch 1080p 3B1B Video
               </button>
               <a
-                href="./docs/bipex_bayesian_metaregression_manuscript.pdf"
-                target="_blank"
-                rel="noreferrer"
+                href="#methodology"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3 text-sm font-bold text-slate-100 transition hover:border-purple-400/60 hover:text-white"
               >
                 <FileText className="h-4 w-4 text-purple-300" />
-                Research Manuscript PDF (12 pp.)
+                Mathematics &amp; Calibration
               </a>
               <a
                 href="./data/discoveries_4axis_af001.tsv"
@@ -320,14 +318,6 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-5">
             <a href="https://marivascruz.github.io/" className="inline-flex items-center gap-1 hover:text-white">
               Rivas Lab Hub <ArrowUpRight className="h-3 w-3" />
-            </a>
-            <a
-              href="./docs/bipex_bayesian_metaregression_manuscript.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-sky-300"
-            >
-              Manuscript PDF (bioRxiv)
             </a>
             <a
               href="./data/discoveries_4axis_af001.tsv"

@@ -26,7 +26,6 @@ PROTOCOL_VERSION = "2024-11-05"
 SITE_BASE_URL = "https://marivascruz.github.io/bipex-bayesian-metaregression"
 REPO_URL = "https://github.com/marivascruz/bipex-bayesian-metaregression"
 PACKAGE_URL = "https://github.com/marivascruz/betabinom-metaregression"
-MANUSCRIPT_PDF_URL = f"{SITE_BASE_URL}/docs/bipex_bayesian_metaregression_manuscript.pdf"
 
 LOCAL_DATA_CANDIDATES = [
     Path(os.environ.get("PAPER2AGENT_DATA_DIR", "")) if os.environ.get("PAPER2AGENT_DATA_DIR") else None,
@@ -207,13 +206,12 @@ RESOURCES: Dict[str, Dict[str, Any]] = {
     "paper://bipex/metadata": {
         "name": "BipEx v2 Bipolar BBMR Metadata",
         "mimeType": "application/json",
-        "description": "Paper2Agent metadata, bioRxiv ID, manuscript PDF URL, and software links.",
+        "description": "Paper2Agent metadata, bioRxiv ID, and software links.",
         "loader": lambda: {
             "title": "Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder",
             "author": "Manuel A. Rivas",
             "preprint_id": "BIORXIV/2026/770872",
             "portal_url": SITE_BASE_URL,
-            "manuscript_pdf_url": MANUSCRIPT_PDF_URL,
             "repository_url": REPO_URL,
             "package_url": PACKAGE_URL,
         },

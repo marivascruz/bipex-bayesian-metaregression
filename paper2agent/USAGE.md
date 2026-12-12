@@ -1,6 +1,6 @@
 # Paper2Agent MCP Server — BipEx v2 Bipolar Meta-Regression
 
-Turns **"Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder"** ([Interactive Portal](https://marivascruz.github.io/bipex-bayesian-metaregression/) · [Manuscript PDF](https://marivascruz.github.io/bipex-bayesian-metaregression/docs/bipex_bayesian_metaregression_manuscript.pdf)) into an interactive, verified **Model Context Protocol (MCP)** research agent following the Stanford Paper2Agent architecture.
+Turns **"Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder"** ([Interactive Portal](https://marivascruz.github.io/bipex-bayesian-metaregression/)) into an interactive, verified **Model Context Protocol (MCP)** research agent following the Stanford Paper2Agent architecture.
 
 Zero mandatory third-party packages are required — Python 3.9+ runs the full MCP JSON-RPC 2.0 server out of the box and automatically caches live data from `https://marivascruz.github.io/bipex-bayesian-metaregression/data/` if run outside a local clone.
 
@@ -50,7 +50,7 @@ python3 paper2agent/src/bipex_bbmr_mcp.py --describe
 - **`compute_bipex_strata_offset`** — Compute exact exposure-calibrated case-allele probability mu_i across BipEx v2 (AN_case, AN_ctrl) coverage strata.
 
 ### Resources (4)
-- **`paper://bipex/metadata`** (`application/json`) — Paper2Agent metadata, bioRxiv ID, manuscript PDF URL, and software links.
+- **`paper://bipex/metadata`** (`application/json`) — Paper2Agent metadata, bioRxiv ID, and software links.
 - **`paper://bipex/abstract`** (`text/plain`) — Full abstract of the 12-page BipEx v2 Bipolar manuscript.
 - **`paper://bipex/calibration`** (`application/json`) — Cohort overdispersion, giant-gene collapse, and IGLL5 audit.
 - **`paper://bipex/portal-14-comparison`** (`application/json`) — Side-by-side comparison across all 14 established bipex.broadinstitute.org genes.
